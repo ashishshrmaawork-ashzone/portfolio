@@ -11,7 +11,7 @@ const links = [
   ["#features", "Services", "nav_services"],
   ["/projects", "Portfolio", "nav_portfolio"],
   ["#resume", "Resume", "nav_resume"],
-  ["/blog", "Blog", "nav_blog"],
+  // ["/blog", "Blog", "nav_blog"],
   ["#contacts", "Contact", "nav_contact"],
 ];
 
