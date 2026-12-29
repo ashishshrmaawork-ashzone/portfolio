@@ -1,10 +1,11 @@
+import { siteUrl } from "@/lib/seo";
 
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteChrome } from "@/components/site-chrome";
 
 const fallbackMetadata: Metadata = {
-  metadataBase: new URL("https://ashishshrmaa.vercel.app"),
+  metadataBase: new URL(siteUrl),
 
   title: "Ashish Sharma | Full Stack Developer",
 
@@ -30,39 +31,6 @@ const fallbackMetadata: Metadata = {
     "Next.js Developer",
     "Web Solutions Expert",
   ],
-
-  alternates: {
-    canonical: "/",
-  },
-
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://ashishshrmaa.vercel.app",
-    siteName: "Ashish",
-    title: "Ashish Sharma | Full Stack Developer",
-    description:
-      "Ashish Sharma - Full Stack Developer & Web Solutions Expert. Explore my projects, skills and services.",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "Ashish Sharma | Full Stack Developer",
-    description:
-      "Full Stack Developer & Web Solutions Expert. Explore Ashish Sharma's portfolio, projects and services.",
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
 
   icons: {
     icon: [

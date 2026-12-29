@@ -1,22 +1,35 @@
 import assert from "node:assert/strict";
+import { pageMetadata, siteUrl } from "../lib/seo.ts";
 import { access, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
+for (const path of ["/", "/blog", "/projects", "/resume", "/privacy-policy", "/terms-and-conditions"]) {
+  const source = await readFile(new URL("app" + (path === "/" ? "" : path) + "/page.tsx", root), "utf8");
+  assert.ok(source.includes('path: "' + path + '"'));
+}
+for (const section of ["blog", "projects"]) {
+  const source = await readFile(new URL("app/" + section + "/[slug]/page.tsx", root), "utf8");
+  assert.ok(source.includes("/" + section + "/$" + "{encodeURIComponent(slug)}"));
+  const path = "/" + section + "/sample";
+  const meta = pageMetadata({ path, title: "Sample", description: "Details", image: "/cover.jpg" });
+  assert.equal(meta.alternates.canonical, siteUrl + path);
+  assert.equal(meta.openGraph.url, siteUrl + path);
+  assert.equal(meta.openGraph.siteName, "Ashish");
+  assert.equal(meta.twitter.title, "Sample");
+  assert.deepEqual(meta.twitter.images, [siteUrl + "/cover.jpg"]);
+}
 const homepage = await readFile(new URL("../components/homepage.tsx", import.meta.url), "utf8");
 const homepageResume = homepage.match(/function ResumeSection\(\) \{[\s\S]*?\n\}/)?.[0];
 assert.ok(homepageResume, "homepage resume section exists");
 const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
 assert.match(page, /title:\s*"Ashish Sharma \| Full Stack Developer & Web Solutions Expert"/);
-assert.match(page, /canonical:\s*"\/"/);
-assert.match(page, /openGraph:/);
+assert.ok(page.includes('path: "/"'));
 assert.match(page, /"@type": "WebSite",\s*name: "Ashish"/);
 assert.match(page, /alternateName: \["Ashish Sharma"/);
-assert.match(page, /siteName: "Ashish"/);
 assert.match(page, /publisher:\s*\{\s*"@type": "Person",\s*name: "Ashish Sharma"/);
 assert.match(page, /dangerouslySetInnerHTML=\{\{ __html: JSON\.stringify\(websiteStructuredData\) \}\}/);
-assert.match(page, /twitter:/);
 const styles = await readFile(new URL("../app/homepage.css", import.meta.url), "utf8");
 
 for (const id of ["home", "features", "portfolio", "resume", "testimonial", "contacts", "quoteModal"]) {
@@ -97,14 +110,14 @@ assert.match(config, /X-Robots-Tag/);
 const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
 assert.match(layout, /url: "\/favicon\.ico"/);
 assert.match(layout, /publisher: "Ashish Sharma"/);
-assert.match(layout, /siteName: "Ashish"/);
+assert.doesNotMatch(layout, /canonical:/);
 assert.match(layout, /url: "\/assets\/images\/favicon\.svg"/);
 const favicon = await readFile(new URL("../public/favicon.ico", import.meta.url));
 assert.equal(favicon.readUInt16LE(2), 1, "root favicon uses the ICO image format");
 assert.equal(favicon.readUInt16LE(4), 1, "root favicon contains one icon");
 const robots = await readFile(new URL("../app/robots.ts", import.meta.url), "utf8");
 assert.match(robots, /allow:\s*"\/"/);
-assert.match(robots, /disallow:\s*\["\/api\/"\]/);
+assert.match(config, /value: "noindex"/);
 assert.match(robots, /sitemap\.xml/);
 const sitemap = await readFile(new URL("../app/sitemap.ts", import.meta.url), "utf8");
 const projectsPage = await readFile(new URL("../app/projects/page.tsx", import.meta.url), "utf8");

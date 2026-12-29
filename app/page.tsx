@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import "./homepage.css";
 import { Homepage } from "@/components/homepage";
 
@@ -7,36 +7,20 @@ const websiteStructuredData = {
   "@type": "WebSite",
   name: "Ashish",
   alternateName: ["Ashish Sharma", "Ashish Sharma Portfolio"],
-  url: "https://ashishshrmaa.vercel.app/",
+  url: siteUrl + "/",
   publisher: {
     "@type": "Person",
     name: "Ashish Sharma",
-    url: "https://ashishshrmaa.vercel.app/",
+    url: siteUrl + "/",
   },
 };
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/",
   title: "Ashish Sharma | Full Stack Developer & Web Solutions Expert",
   description:
     "Ashish Sharma builds fast, useful digital products with PHP, WordPress, JavaScript, React and Next.js.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: "/",
-    title: "Ashish Sharma | Full Stack Developer & Web Solutions Expert",
-    description:
-      "Ashish Sharma builds fast, useful digital products with PHP, WordPress, JavaScript, React and Next.js.",
-    siteName: "Ashish",
-  },
-  twitter: {
-    card: "summary",
-    title: "Ashish Sharma | Full Stack Developer & Web Solutions Expert",
-    description:
-      "Ashish Sharma builds fast, useful digital products with PHP, WordPress, JavaScript, React and Next.js.",
-  },
-};
+});
 
 export default function HomePage() {
   return (

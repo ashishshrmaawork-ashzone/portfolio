@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
+import { DetailSchema } from "@/components/detail-schema";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,12 +24,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = (await getProjects()).find((item) => item.slug === slug);
-  if (!project) return { title: "Project not found | Ashish Sharma" };
+  if (!project) notFound();
 
-  return {
+  return pageMetadata({
+    path: `/projects/${encodeURIComponent(slug)}`,
+    image: project.detail_image || project.thumbnail_image,
     title: `${plainText(project.title)} | Ashish Sharma`,
-    description: plainText(project.short_description || project.excerpt || project.content).slice(0, 160),
-  };
+    description: plainText(project.short_description || project.excerpt || project.content),
+  });
 }
 
 export default async function ProjectPage({
@@ -51,6 +55,7 @@ export default async function ProjectPage({
 
   return (
     <main className="project-main portfolio-detail-page">
+      <DetailSchema section="projects" title={plainText(project.title)} slug={slug} />
       <div className="portfolio-accent-band" aria-hidden="true" />
       <section className="portfolio-breadcrumb-band">
         <div className="portfolio-breadcrumb-shell">

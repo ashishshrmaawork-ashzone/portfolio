@@ -1,15 +1,14 @@
+import { siteUrl } from "@/lib/seo";
 import type { MetadataRoute } from "next";
 import { getBlogPosts, getProjects } from "@/lib/wordpress";
 
 export const dynamic = "force-dynamic";
 
-const siteUrl = "https://ashishshrmaa.vercel.app";
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, posts] = await Promise.all([getProjects(), getBlogPosts()]);
 
   return [
-    { url: siteUrl, changeFrequency: "weekly", priority: 1 },
+    { url: siteUrl + "/", changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/privacy-policy`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${siteUrl}/terms-and-conditions`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${siteUrl}/resume`, changeFrequency: "monthly", priority: 0.6 },

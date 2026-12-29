@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/privacy-policy",
   title: "Privacy Policy | Ashish Sharma",
   description: "How Ashish Sharma's portfolio website handles contact and quote enquiries.",
-  alternates: { canonical: "/privacy-policy" },
-};
+});
 
 export default function PrivacyPolicyPage() {
   return (

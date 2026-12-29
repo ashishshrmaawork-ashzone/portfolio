@@ -1,12 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
 import { loadSiteSettings } from "@/lib/wordpress";
 import Link from "next/link";
 import { BlogList } from "@/components/blog-list";
 import { getBlogPosts } from "@/lib/wordpress";
 
-export const metadata = {
-  title: "Blog | Ashish Sharma",
+export const metadata = pageMetadata({
+  path: "/blog",
+  title: "Web Development Blog | Ashish Sharma",
   description: "Notes on planning, design and building better digital experiences.",
-};
+});
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();

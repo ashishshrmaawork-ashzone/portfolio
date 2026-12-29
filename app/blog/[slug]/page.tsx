@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
+import { DetailSchema } from "@/components/detail-schema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,11 +12,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = (await getBlogPosts()).find((item) => item.slug === slug);
-  if (!post) return { title: "Article not found | Ashish Sharma" };
-  return {
+  if (!post) notFound();
+  return pageMetadata({
+    path: `/blog/${encodeURIComponent(slug)}`,
+    type: "article",
+    image: post.featured_image,
     title: `${plainText(post.title)} | Ashish Sharma`,
-    description: plainText(post.excerpt).slice(0, 160),
-  };
+    description: plainText(post.excerpt || post.content),
+  });
 }
 
 export default async function BlogArticlePage({
@@ -35,6 +40,7 @@ export default async function BlogArticlePage({
 
   return (
     <main id="blog-main">
+      <DetailSchema section="blog" title={title} slug={slug} date={post.date} image={post.featured_image} />
       <section className="breadcrumb-band">
         <div className="shell">
           <nav className="breadcrumbs" aria-label="Breadcrumb">

@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/terms-and-conditions",
   title: "Terms & Conditions | Ashish Sharma",
   description: "Terms for using Ashish Sharma's portfolio website and enquiry forms.",
-  alternates: { canonical: "/terms-and-conditions" },
-};
+});
 
 export default function TermsAndConditionsPage() {
   return (

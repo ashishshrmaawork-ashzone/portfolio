@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ResumePrintButton } from "@/components/resume-print-button";
 import {
@@ -12,14 +12,12 @@ import styles from "./resume.module.css";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/resume",
   title: "Resume | Ashish Sharma",
   description:
     "Ashish Sharma's resume, including current work experience, education, technical skills, and portfolio projects.",
-  alternates: {
-    canonical: "/resume",
-  },
-};
+});
 
 function cleanText(value: string) {
   return plainText(value).replace(/\s+/g, " ").trim();

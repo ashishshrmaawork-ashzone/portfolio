@@ -1,13 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import { ProjectGallery } from "@/components/project-gallery";
 import { getProjects } from "@/lib/wordpress";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/projects",
   title: "Portfolio | Ashish Sharma",
-  description: "Selected web development projects by Ashish Sharma.",
-};
+  description: "Explore websites built by Ashish Sharma, with project details, technologies used and links to the finished work.",
+});
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
@@ -28,7 +30,7 @@ export default async function ProjectsPage() {
         </div>
       </section>
       <section className="portfolio-gallery-section" aria-labelledby="portfolio-heading">
-        <h1 className="visually-hidden" id="portfolio-heading">Selected portfolio projects</h1>
+        <h2 className="visually-hidden" id="portfolio-heading">Selected portfolio projects</h2>
         <ProjectGallery projects={projects} />
         {!projects.length && <p>No projects have been published yet.</p>}
       </section>
