@@ -6,25 +6,22 @@ import { SiteChrome } from "@/components/site-chrome";
 const fallbackMetadata: Metadata = {
   metadataBase: new URL("https://ashishshrmaa.vercel.app"),
 
-  title: {
-    default: "Ashish Portfolio | Ashish Sharma",
-    template: "%s | Ashish Portfolio",
-  },
+  title: "Ashish Sharma | Full Stack Developer",
 
-  applicationName: "Ashish Portfolio",
+  applicationName: "Ashish",
 
   authors: [{ name: "Ashish Sharma" }],
 
   creator: "Ashish Sharma",
 
-  publisher: "Ashish Portfolio",
+  publisher: "Ashish Sharma",
 
   description:
-    "Welcome to Ashish Portfolio. Ashish Sharma is a Full Stack Developer specializing in PHP, WordPress, JavaScript, React and Next.js. Explore projects, services and web solutions.",
+    "Ashish Sharma is a Full Stack Developer specializing in PHP, WordPress, JavaScript, React and Next.js. Explore projects, services and web solutions.",
 
   keywords: [
     "Ashish Sharma",
-    "Ashish Portfolio",
+    "Ashish Sharma Portfolio",
     "Full Stack Developer",
     "Web Developer",
     "PHP Developer",
@@ -42,15 +39,15 @@ const fallbackMetadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://ashishshrmaa.vercel.app",
-    siteName: "Ashish Portfolio",
-    title: "Ashish Portfolio | Ashish Sharma",
+    siteName: "Ashish",
+    title: "Ashish Sharma | Full Stack Developer",
     description:
       "Ashish Sharma - Full Stack Developer & Web Solutions Expert. Explore my projects, skills and services.",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Ashish Portfolio | Ashish Sharma",
+    title: "Ashish Sharma | Full Stack Developer",
     description:
       "Full Stack Developer & Web Solutions Expert. Explore Ashish Sharma's portfolio, projects and services.",
   },

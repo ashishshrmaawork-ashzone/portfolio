@@ -5,8 +5,8 @@ import { Homepage } from "@/components/homepage";
 const websiteStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Ashish Sharma",
-  alternateName: ["Ashish Sharma Portfolio", "Ashish Sharma | Full Stack Developer"],
+  name: "Ashish",
+  alternateName: ["Ashish Sharma", "Ashish Sharma Portfolio"],
   url: "https://ashishshrmaa.vercel.app/",
   publisher: {
     "@type": "Person",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "Ashish Sharma | Full Stack Developer & Web Solutions Expert",
     description:
       "Ashish Sharma builds fast, useful digital products with PHP, WordPress, JavaScript, React and Next.js.",
-    siteName: "Ashish Sharma",
+    siteName: "Ashish",
   },
   twitter: {
     card: "summary",
