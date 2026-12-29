@@ -8,10 +8,10 @@ import { useSiteSettings } from "@/components/site-settings-provider";
 const links = [
   ["#home", "Home", "nav_home"],
   ["#about", "About", "nav_about"],
-  ["#features", "Services", "nav_services"],
+  ["/services", "Services", "nav_services"],
   ["/projects", "Portfolio", "nav_portfolio"],
   ["#resume", "Resume", "nav_resume"],
-  // ["/blog", "Blog", "nav_blog"],
+  ["/blog", "Blog", "nav_blog"],
   ["#contacts", "Contact", "nav_contact"],
 ];
 

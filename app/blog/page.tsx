@@ -1,8 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
-import { loadSiteSettings } from "@/lib/wordpress";
+import { loadSiteSettings, getBlogPosts } from "@/lib/wordpress";
 import Link from "next/link";
 import { BlogList } from "@/components/blog-list";
-import { getBlogPosts } from "@/lib/wordpress";
 
 export const metadata = pageMetadata({
   path: "/blog",
@@ -11,9 +10,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function BlogPage() {
-  const posts = await getBlogPosts();
-
-  const settings = await loadSiteSettings();
+  const [posts, settings] = await Promise.all([getBlogPosts(), loadSiteSettings()]);
   return (
     <main id="blog-main">
       <section className="breadcrumb-band">

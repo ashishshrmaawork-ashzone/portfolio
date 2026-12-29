@@ -24,11 +24,12 @@ export function SiteFooter({ className = "rn-footer-area" }: { className?: strin
           <div className="footer-links">
             <h4>{settings.footer_explore_heading ?? "Explore"}</h4>
             <Link href="/#about">About</Link>
-            <Link href="/#features">Services</Link>
+            <Link href="/services">Services</Link>
             <Link href="/#portfolio">Portfolio</Link>
             <Link href="/#resume">Experience</Link>
             <Link href="/resume">Download Resume</Link>
-            {/* <Link href="/blog">Blog</Link> */}
+            <Link href="/blog">Blog</Link>
+            <Link href="/website-cost-calculator">Website cost calculator</Link>
             <Link href="/privacy-policy">Privacy Policy</Link>
             <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
           </div>

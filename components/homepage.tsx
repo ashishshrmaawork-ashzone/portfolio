@@ -321,6 +321,7 @@ function ServicesSection() {
               <h2 className="title">
                 {"What I Do"}
               </h2>
+              <Link href="/services">Explore all services →</Link>
               {" "}
             </div>
             {" "}

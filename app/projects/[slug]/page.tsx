@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { relatedService } from "@/lib/services";
 import { DetailSchema } from "@/components/detail-schema";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -52,6 +53,7 @@ export default async function ProjectPage({
   );
   const description = project.short_description || project.excerpt || project.content;
   const technologies = project.technologies.map((technology) => technology.name).join(", ");
+  const service = relatedService([technologies, project.category, project.title].join(" "));
 
   return (
     <main className="project-main portfolio-detail-page">
@@ -112,6 +114,7 @@ export default async function ProjectPage({
             <span className="eyebrow">OVERVIEW</span>
             <h2>About this project</h2>
             <p className="project-description">{plainText(description) || "Project details coming soon."}</p>
+            <Link href={"/services/" + service.slug}>{service.name} services →</Link>
           </div>
           <aside className="project-summary">
             <h2>Project details</h2>

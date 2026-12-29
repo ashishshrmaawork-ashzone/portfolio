@@ -2,6 +2,26 @@
   box-sizing: border-box;
 }
 
+.blog-section .article-search {
+  display: block;
+  margin-bottom: 24px;
+  color: #203c62;
+  font: 600 16px/1.6 "Segoe UI", sans-serif;
+}
+
+.blog-section .article-search input {
+  display: block;
+  width: min(100%, 520px);
+  height: 48px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 1px solid #a6b7d3;
+  border-radius: 10px;
+  background: white;
+  color: #102952;
+  font: 400 16px "Segoe UI", sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 94px;

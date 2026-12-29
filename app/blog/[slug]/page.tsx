@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { relatedService } from "@/lib/services";
 import { DetailSchema } from "@/components/detail-schema";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -33,6 +34,7 @@ export default async function BlogArticlePage({
   if (!post) notFound();
 
   const title = plainText(post.title);
+  const service = relatedService([title, post.category, plainText(post.excerpt)].join(" "));
   const paragraphs = plainText(post.content)
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
@@ -61,6 +63,8 @@ export default async function BlogArticlePage({
           </div>
           <aside className="article-sidebar">
             <h2>Keep exploring</h2>
+            <p><Link href={"/services/" + service.slug}>{service.name}</Link></p>
+            <p><Link href="/website-cost-calculator">Estimate website costs</Link></p>
             <Link className="text-link" href="/blog">All articles →</Link>
             <p>Interested in a project? <Link href="/#contacts">Get in touch</Link>.</p>
           </aside>

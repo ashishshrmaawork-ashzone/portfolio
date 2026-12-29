@@ -1,10 +1,18 @@
 import assert from "node:assert/strict";
 import { pageMetadata, siteUrl } from "../lib/seo.ts";
+import { calculateBudget } from "../lib/budget.ts";
+import { services, relatedService } from "../lib/services.ts";
 import { access, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
+assert.deepEqual(calculateBudget([30000, 2500, 1200, 250, 500]), { launch: 32500, recurring: 10200 });
+assert.deepEqual(calculateBudget([0, 0, 0, 0, 0]), { launch: 0, recurring: 0 });
+assert.equal(calculateBudget([-1, 0, 0, 0, 0]), null);
+assert.equal(new Set(services.map(service => service.slug)).size, 8);
+assert.equal(relatedService("WordPress speed optimization").slug, "speed-optimization");
+assert.equal(relatedService("React Next.js").slug, "nextjs-development");
 for (const path of ["/", "/blog", "/projects", "/resume", "/privacy-policy", "/terms-and-conditions"]) {
   const source = await readFile(new URL("app" + (path === "/" ? "" : path) + "/page.tsx", root), "utf8");
   assert.ok(source.includes('path: "' + path + '"'));
@@ -120,6 +128,8 @@ assert.match(robots, /allow:\s*"\/"/);
 assert.match(config, /value: "noindex"/);
 assert.match(robots, /sitemap\.xml/);
 const sitemap = await readFile(new URL("../app/sitemap.ts", import.meta.url), "utf8");
+assert.match(sitemap, /services\.map/);
+assert.ok(sitemap.includes("/website-cost-calculator"));
 const projectsPage = await readFile(new URL("../app/projects/page.tsx", import.meta.url), "utf8");
 assert.match(sitemap, /getProjects/);
 assert.match(sitemap, /getBlogPosts/);

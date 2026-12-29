@@ -1,0 +1,31 @@
+.page {
+  width: min(1120px, 90%);
+  margin: auto;
+  padding: clamp(42px, 7vw, 90px) 0;
+  font: 17px/1.65 "Segoe UI", sans-serif;
+  color: #354c6a;
+}
+.page > span { color: #2359c7; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+.page h1, .page h2 { color: #112953; letter-spacing: -.025em; line-height: 1.15; }
+.page h1 { font-size: clamp(34px, 5vw, 62px); margin: 20px 0; }
+.page h2 { font-size: 23px; margin: 0 0 14px; }
+.page h2:not(:first-child) { margin-top: 32px; }
+.page p, .page li { color: inherit; font: inherit; margin: 0; max-width: 68ch; }
+.page li { margin: 10px 0; }
+.page ul { padding-left: 20px; }
+.page a { color: #184fba; font-weight: 600; }
+.page a:hover { text-decoration: underline; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; margin: 36px 0; }
+.grid > * { border: 1px solid #dce5f2; border-radius: 18px; background: white; padding: clamp(22px, 3vw, 38px); overflow-wrap: anywhere; }
+.grid > a { color: #354c6a; font-weight: 400; }
+.grid > a:hover { background: #f3f7ff; border-color: #76a2ec; text-decoration: none; }
+.grid > a:hover h2 { color: #184fba; }
+.grid aside { background: #edf4ff; }
+.grid aside a { display: block; margin-top: 12px; }
+.actions { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+.actions a:first-child { background: #2059cd; color: white; border-radius: 10px; padding: 13px 22px; }
+.grid label { display: block; font-size: 15px; font-weight: 600; color: #203c62; margin-bottom: 12px; }
+.grid input { display: block; margin-top: 4px; background: #fff; width: 100%; color: #102952; padding: 10px; height: 46px; border: 1px solid #a6b7d3; border-radius: 8px; font-size: 17px; }
+.grid output { display: block; color: #194bab; font-size: clamp(28px, 4vw, 44px); font-weight: 700; }
+.grid button { background: transparent; color: #184fba; border: none; padding: 6px 0; text-decoration: underline; }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0,1fr); } }
