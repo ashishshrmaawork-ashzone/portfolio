@@ -7,7 +7,6 @@ const scripts = [
   "modernizer.min.js",
   "feather.min.js",
   "bootstrap.js",
-  "text-type.js",
   "wow.js",
   "aos.js",
   "particles.js",

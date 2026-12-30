@@ -10,12 +10,12 @@
         terminal: '<rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/>'
     };
     const tech = [ ['PHP','code'], ['Laravel','cube'], ['React','atom'], ['Next.js','terminal'], ['SQL','database'], ['CodeIgniter','flame'], ['Frontend','browser'], ['Backend','server'], ['API','code'], ['JavaScript','browser'] ];
-    document.querySelectorAll('#home, #features, #portfolio, #resume, #testimonial, #contacts').forEach((section, sectionIndex) => {
+    document.querySelectorAll('#features, #portfolio, #resume, #testimonial, #contacts').forEach((section, sectionIndex) => {
         section.classList.add('developer-scene');
         const backdrop = document.createElement('div');
         backdrop.className = 'developer-backdrop';
         backdrop.setAttribute('aria-hidden', 'true');
-        const count = section.id === 'home' ? 6 : 3;
+        const count = 3;
         for (let index = 0; index < count; index++) {
             const [label, shape] = tech[(sectionIndex * 3 + index) % tech.length];
             const icon = document.createElement('span');

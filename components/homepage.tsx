@@ -1,3 +1,4 @@
+import hero from "./hero.module.css";
 import directory from "@/app/services/directory.module.css";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
@@ -27,246 +28,51 @@ export function Homepage() {
 
 function HeroSection() {
   return (
-<div id="home" className="rn-slider-area">
-      {" "}
-      <div className="slide slider-style-1">
-        {" "}
-        <div className="container">
-          {" "}
-          <div className="row row--30 align-items-center">
-            {" "}
-            <div className="order-2 order-lg-1 col-lg-7 mt_md--50 mt_sm--50 mt_lg--30">
-              {" "}
-              <div className="content">
-                {" "}
-                <div className="inner">
-                  {" "}
-                  <span className="subtitle">
-                    {"Welcome to my world"}
-                  </span>
-                  {" "}
-                  <h1 className="title">
-                    {"Hi, I’m "}
-                    <span>
-                      {"Ashish Sharma"}
-                    </span>
-                    <br />
-                    {" "}
-                    <span className="header-caption" id="page-top">
-                      {" "}
-                      {" "}
-                      <span className="cd-headline clip is-full-width">
-                        {" "}
-                        <span>
-                          {"a "}
-                        </span>
-                        {" "}
-                        {" "}
-                        <span className="cd-words-wrapper" style={{ "width": "279.812px" }}>
-                          {" "}
-                          <b className="is-visible">
-                            {"Developer."}
-                          </b>
-                          {" "}
-                          <b className="is-hidden">
-                            {"Professional Coder."}
-                          </b>
-                          {" "}
-                          <b className="is-hidden">
-                            {"Web Developer."}
-                          </b>
-                          {" "}
-                        </span>
-                        {" "}
-                      </span>
-                      {" "}
-                      {" "}
-                    </span>
-                    {" "}
-                  </h1>
-                  {" "}
-                  <div>
-                    {" "}
-                    <p className="description" id="about">
-                      {"I build reliable digital experiences across PHP, WordPress,\r\n                                            JavaScript, React, Next.js and server handling — from a clean interface to a\r\n                                            dependable deployment."}
-                    </p>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className="dev-terminal" aria-label="Developer status">
-                    {" "}
-                    <div className="dev-terminal-bar">
-                      <span />
-                      <span />
-                      <span />
-                      <code>
-                        {"ashish@dev:~"}
-                      </code>
-                    </div>
-                    {" "}
-                    <div className="dev-terminal-line">
-                      <b>
-                        {"$"}
-                      </b>
-                      {" "}
-                      <span>
-                        {"build"}
-                      </span>
-                      {" "}
-                      <em>
-                        {"--fast --secure --scalable"}
-                      </em>
-                    </div>
-                    {" "}
-                    <div className="dev-terminal-line success">
-                      <b>
-                        {"✓"}
-                      </b>
-                      {" ready for your next project"}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className="hero-actions">
-                    {" "}
-                    <a className="rn-btn" href="#portfolio">
-                      <span>
-                        {"View my work"}
-                      </span>
-                      <i className="feather-arrow-up-right" />
-                    </a>
-                    {" "}
-                    <a className="hero-text-link" href="#contacts">
-                      {"Start a project "}
-                      <i className="feather-arrow-right" />
-                    </a>
-                    {" "}
-                    <a className="hero-text-link" href="/resume">
-                      {"Download resume "}
-                      <i className="feather-download" />
-                    </a>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className="hero-proof">
-                    {" "}
-                    <div>
-                      <strong>
-                        {"10+"}
-                      </strong>
-                      <span>
-                        {"Years experience"}
-                      </span>
-                    </div>
-                    {" "}
-                    <div>
-                      <strong>
-                        {"50+"}
-                      </strong>
-                      <span>
-                        {"Projects delivered"}
-                      </span>
-                    </div>
-                    {" "}
-                    <div>
-                      <strong>
-                        {"24/7"}
-                      </strong>
-                      <span>
-                        {"Technical support"}
-                      </span>
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                </div>
-                {" "}
-                <div className="row">
-                  {" "}
-                  <div className="col-lg-6 col-xl-6 col-md-6 col-sm-6 col-12">
-                    {" "}
-                    <div className="social-share-inner-left hero-connect">
-                      {" "}
-                      <span className="title">
-                        {"Let's connect"}
-                      </span>
-                      {" "}
-                      <ul className="social-share d-flex liststyle">
-                        {" "}
-                        <li className="facebook">
-                          <a href="#" aria-label="Facebook">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-facebook">
-                              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                            </svg>
-                            <span>
-                              {"Facebook"}
-                            </span>
-                          </a>
-                          {" "}
-                        </li>
-                        {" "}
-                        <li className="instagram">
-                          <a href="#" aria-label="Instagram">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-instagram">
-                              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                            </svg>
-                            <span>
-                              {"Instagram"}
-                            </span>
-                          </a>
-                          {" "}
-                        </li>
-                        {" "}
-                        <li className="linkedin">
-                          <a href="#" aria-label="LinkedIn">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-linkedin">
-                              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                              <rect x="2" y="9" width="4" height="12" />
-                              <circle cx="4" cy="4" r="2" />
-                            </svg>
-                            <span>
-                              {"LinkedIn"}
-                            </span>
-                          </a>
-                          {" "}
-                        </li>
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-            </div>
-            {" "}
-            <div className="order-1 order-lg-2 col-lg-5">
-              {" "}
-              <div className="thumbnail">
-                {" "}
-                <div className="inner">
-                  {" "}
-                  <img src="assets/images/tech-stack.svg" alt="Digital operations expertise: website development, server handling, performance optimization, SEO, security, deployment, backup, analytics and maintenance" />
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-            </div>
-            {" "}
+    <section id="home" className={hero.cover} aria-labelledby="page-top">
+      <div className={hero.wrap}>
+        <div className={hero.copy}>
+          <div className={hero.role}>Full Stack Developer</div>
+          <h1 id="page-top">Hi, I&rsquo;m <span>Ashish Sharma.</span></h1>
+          <p id="about">
+            I build websites and web apps with React, Next.js, PHP and WordPress.
+            I also handle hosting, performance and updates after launch.
+          </p>
+          <div className={hero.actions}>
+            <a href="#portfolio">View my work <span aria-hidden="true">&nearr;</span></a>
+            <a href="#contacts">Start a project <span aria-hidden="true">&rarr;</span></a>
           </div>
-          {" "}
+          <Link className={hero.resume} href="/resume">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+            </svg>
+            Download resume
+          </Link>
         </div>
-        {" "}
+        <div className={hero.visual} aria-hidden="true">
+          <div className={hero.editor}>
+            <div className={hero.bar}><i />portfolio.ts</div>
+            <div className={hero.code}>
+              <div><b>const</b> developer = {"{"}</div>
+              <div>  name: <span>&quot;Ashish Sharma&quot;</span>,</div>
+              <div>  frontend: <span>&quot;React + Next.js&quot;</span>,</div>
+              <div>  backend: <span>&quot;PHP + Node.js&quot;</span>,</div>
+              <div>  cms: <span>&quot;WordPress&quot;</span></div>
+              <div>{"};"}</div>
+            </div>
+            <div className={hero.prompt}><span>$</span> npm run build</div>
+          </div>
+          <div className={hero.badge}><span>&#10003;</span> Build successful</div>
+        </div>
+        <dl className={hero.stats}>
+          <div><dt>Years of experience</dt><dd>10+</dd></div>
+          <div><dt>Projects delivered</dt><dd>50+</dd></div>
+          <div><dt>Technical support</dt><dd>24/7</dd></div>
+        </dl>
       </div>
-      {" "}
-    </div>
+    </section>
   );
 }
+
 const homeServices = [
   ["frontend", "Frontend Development", "React, Next.js, JavaScript, HTML, CSS and Tailwind CSS.", "nextjs-development", "M3 4h18v16H3z M3 9h18 M9 9v11"],
   ["backend", "Backend Development", "Node.js, Express, PHP, SQL, NoSQL and API integrations.", "php-development", "M3 3h18v7H3z M3 14h18v7H3z M7 6.5h1 M7 17.5h1"],
