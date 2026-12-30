@@ -27,17 +27,14 @@ export function SiteFooter({ className = "rn-footer-area" }: { className?: strin
             <Link href="/services">Services</Link>
             <Link href="/#portfolio">Portfolio</Link>
             <Link href="/#resume">Experience</Link>
-            <Link href="/resume">Download Resume</Link>
             <Link href="/blog">Blog</Link>
-            <Link href="/website-cost-calculator">Website cost calculator</Link>
-            <Link href="/privacy-policy">Privacy Policy</Link>
-            <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
           </div>
           <div className="footer-links">
             <h4>{settings.footer_services_heading ?? "Services"}</h4>
             {services.map((service) => <Link href="/#features" key={service}>{service}</Link>)}
+            <Link href="/website-cost-calculator">Website cost calculator</Link>
           </div>
-          <div className="footer-links">
+          <div className="footer-links footer-contact">
             <h4>{settings.footer_contact_heading ?? "Connect"}</h4>
             <a href={`mailto:${settings.contact_email ?? "ashishshrmaa@outlook.com"}`}>{settings.contact_email ?? "ashishshrmaa@outlook.com"}</a>
             {settings.whatsapp_url && (
@@ -50,6 +47,7 @@ export function SiteFooter({ className = "rn-footer-area" }: { className?: strin
                 LinkedIn ↗
               </a>
             )}
+            <Link href="/resume">Download Resume</Link>
             <Link href="/#contacts">
               {settings.footer_cta ?? "Start a project"} ↗
             </Link>
@@ -57,6 +55,10 @@ export function SiteFooter({ className = "rn-footer-area" }: { className?: strin
         </div>
         <div className="footer-bottom">
           <span>{settings.copyright ?? `© ${new Date().getFullYear()} Ashish Sharma. All rights reserved.`}</span>
+          <nav aria-label="Legal">
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+          </nav>
           <span>Designed &amp; built with care in India.</span>
         </div>
       </div>
