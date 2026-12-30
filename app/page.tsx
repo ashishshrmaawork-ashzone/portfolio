@@ -2,6 +2,8 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 import "./homepage.css";
 import { Homepage } from "@/components/homepage";
 
+export const revalidate = 60;
+
 const websiteStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",

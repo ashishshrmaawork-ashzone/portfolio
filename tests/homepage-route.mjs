@@ -40,7 +40,7 @@ assert.match(page, /publisher:\s*\{\s*"@type": "Person",\s*name: "Ashish Sharma"
 assert.match(page, /dangerouslySetInnerHTML=\{\{ __html: JSON\.stringify\(websiteStructuredData\) \}\}/);
 const styles = await readFile(new URL("../app/homepage.css", import.meta.url), "utf8");
 
-for (const id of ["home", "features", "portfolio", "resume", "testimonial", "contacts", "quoteModal"]) {
+for (const id of ["home", "features", "resume", "testimonial", "contacts", "quoteModal"]) {
   assert.match(homepage, new RegExp(`id="${id}"`), `homepage section ${id} is present`);
 }
 assert.match(homepage, /id="contact-form"/);
@@ -57,7 +57,9 @@ assert.match(homepage, /<SiteFooter\b/);
 assert.match(homepage, /<HomepageScripts\s*\/>/);
 assert.doesNotMatch(homepage, /dangerouslySetInnerHTML|homepageMarkup|String\.raw|<style\b/i);
 const homePortfolio = await readFile(new URL("../components/home-portfolio-section.tsx", import.meta.url), "utf8");
+assert.match(homePortfolio, /id="portfolio"/);
 assert.match(homepage, /<HomePortfolioSection\s*\/>/);
+assert.doesNotMatch(homepage, /lorem\s+ipsum|exampleModalCenter|Ut rhoncus vestibulum/i);
 assert.doesNotMatch(homepage, /<PortfolioSection\s*\/>/);
 assert.match(homePortfolio, /ProjectGallery projects=\{projects\.slice\(0, 8\)\}/);
 assert.match(homePortfolio, /\{projects\.length > 0 && <ProjectGallery/);

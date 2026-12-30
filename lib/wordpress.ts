@@ -61,7 +61,9 @@ const PLACEHOLDER_RESUME_COPY =
   /lorem ipsum|ut tincidunt est|contrary to popular belief|maecenas finibus|if you are going to use a passage|generate lorem|the education should be very interactual/i;
 
 export function isPlaceholderResumeCopy(value: string): boolean {
-  return PLACEHOLDER_RESUME_COPY.test(value);
+  return PLACEHOLDER_RESUME_COPY.test(
+    value.replace(/<[^>]*>|&(?:nbsp|#160|#xa0);/gi, " ").replace(/\s+/g, " "),
+  );
 }
 
 function removePlaceholderResumeCopy(entries: ResumeEntry[]): ResumeEntry[] {

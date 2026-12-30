@@ -79,6 +79,7 @@ try {
   assert.deepEqual(projectsCacheMode, { cache: undefined, revalidate: 0 });
 
   const resumeRequests = [];
+  assert.equal(wordpress.isPlaceholderResumeCopy("<b>Lorem</b>&nbsp; ipsum"), true);
   globalThis.fetch = async (input, init) => {
     const url = String(input);
     resumeRequests.push({ url, revalidate: init?.next?.revalidate });
