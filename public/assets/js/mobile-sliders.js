@@ -62,8 +62,8 @@
         sliders.push({ sync, update });
         return sync;
     }
-    const services = document.querySelector('#features .row.row--25');
-    if (services && services.querySelector('.rn-service')) {
+    const services = document.querySelector('[data-home-services]');
+    if (services && services.querySelector('[data-service]')) {
         services.classList.add('mobile-services-track');
         services.id = 'mobile-services-track';
         controls(services, [...services.children], 'service');

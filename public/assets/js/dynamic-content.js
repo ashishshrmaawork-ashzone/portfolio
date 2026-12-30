@@ -99,15 +99,20 @@
 
     window.portfolioApi.renderProjectCard = renderProjectCard;
     const tasks = [];
-    const services = document.querySelector('#features .row.row--25');
+    const services = document.querySelector('[data-home-services]');
     if (services) {
-        const templates = [...services.children].map(card => card.cloneNode(true));
-        tasks.push(populate('services', services, items => items.forEach((item, i) => {
-            const card = templates[i % templates.length].cloneNode(true);
-            card.querySelector('.title a').textContent = plain(item.title);
-            card.querySelector('.description').textContent = plain(item.content);
-            card.querySelectorAll('a').forEach(link => link.href = '#contacts');
-            card.classList.add('aos-animate');
+        const templates = [...services.children];
+        tasks.push(populate('services', services, items => items.forEach(item => {
+            const title = plain(item.title).trim();
+            const key = title.toLowerCase().replace(/[^a-z]/g, '');
+            const template = templates.find(node => key.includes(node.dataset.service));
+            const card = (template || templates[0]).cloneNode(true);
+            card.querySelector('h3').textContent = title;
+            card.querySelector('p').textContent = plain(item.content);
+            if (!template) {
+                card.href = '#contacts';
+                card.querySelector('span').textContent = 'Discuss project \u2192';
+            }
             services.append(card);
         })));
     }

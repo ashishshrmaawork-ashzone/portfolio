@@ -1,3 +1,4 @@
+import directory from "@/app/services/directory.module.css";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -266,360 +267,39 @@ function HeroSection() {
     </div>
   );
 }
+const homeServices = [
+  ["frontend", "Frontend Development", "React, Next.js, JavaScript, HTML, CSS and Tailwind CSS.", "nextjs-development", "M3 4h18v16H3z M3 9h18 M9 9v11"],
+  ["backend", "Backend Development", "Node.js, Express, PHP, SQL, NoSQL and API integrations.", "php-development", "M3 3h18v7H3z M3 14h18v7H3z M7 6.5h1 M7 17.5h1"],
+  ["commerce", "E-Commerce Development", "WooCommerce, Shopify and custom online stores.", "ecommerce-development", "M2 3h3l3 12h11l3-9H6 M10 20h.5 M18 20h.5"],
+  ["performance", "Performance Optimization", "Page speed, SEO and Core Web Vitals improvements.", "speed-optimization", "M14 2L3 14h8l-1 8 11-12h-8z"],
+  ["maintenance", "Website Maintenance", "Updates, security checks and bug fixes.", "website-maintenance", "M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-5"],
+  ["server", "Server Management", "Hosting, SSL, deployment and backups.", "", "M3 11l4-8h10l4 8v9H3z M3 11h18 M7 16h1 M12 16h1"],
+];
+
 function ServicesSection() {
   return (
-<div className="rn-service-area rn-section-gap section-separator" id="features">
-      {" "}
-      <div className="container">
-        {" "}
-        <div className="tech-float-layer" aria-hidden="true">
-          {" "}
-          <span className="tech-chip tech-chip-php">
-            {"PHP"}
-          </span>
-          {" "}
-          <span className="tech-chip tech-chip-js">
-            {"JS"}
-          </span>
-          {" "}
-          <span className="tech-chip tech-chip-html">
-            {"HTML"}
-          </span>
-          {" "}
-          <span className="tech-chip tech-chip-react">
-            {"React"}
-          </span>
-          {" "}
-          <span className="tech-chip tech-chip-next">
-            {"Next.js"}
-          </span>
-          {" "}
-          <span className="tech-chip tech-chip-laravel">
-            {"Laravel"}
-          </span>
-          {" "}
-          <span className="tech-chip tech-chip-api">
-            {"API"}
-          </span>
-          {" "}
-          <span className="tech-chip tech-chip-sql">
-            {"SQL"}
-          </span>
-          {" "}
+    <section id="features" className="section-separator" aria-labelledby="home-services-title">
+      <div className={directory.directory}>
+        <div className={directory.intro}>
+          <span>Services</span>
+          <h2 id="home-services-title" className={directory.homeTitle}>What I <em>Do</em></h2>
         </div>
-        {" "}
-        <div className="row">
-          {" "}
-          <div className="col-lg-12">
-            {" "}
-            <div className="section-title text-left aos-init aos-animate" data-aos="fade-up" data-aos-duration="500" data-aos-delay="100" data-aos-once="true">
-              {" "}
-              <span className="subtitle">
-                {"Features"}
-              </span>
-              {" "}
-              <h2 className="title">
-                {"What I Do"}
-              </h2>
-              <Link href="/services">Explore all services →</Link>
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
+        <div className={directory.cards} data-home-services="">
+          {homeServices.map(([key, title, description, slug, path]) => (
+            <a key={key} data-service={key} className={directory.card} href={slug ? "/services/" + slug : "#contacts"}>
+              <svg width="54" height="54" viewBox="0 0 24 24" aria-hidden="true"
+                fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d={path} />
+              </svg>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <span>{slug ? "View service" : "Discuss hosting"} <b aria-hidden="true">&rarr;</b></span>
+            </a>
+          ))}
         </div>
-        {" "}
-        <div className="row row--25 mt_md--10 mt_sm--10">
-          {" "}
-          {" "}
-          <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="100" data-aos-once="true" className="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30 aos-init aos-animate">
-            {" "}
-            <div className="rn-service">
-              {" "}
-              <div className="inner">
-                {" "}
-                <div className="icon">
-                  {" "}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    {" "}
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    {" "}
-                    <line x1="3" y1="9" x2="21" y2="9" />
-                    {" "}
-                    <line x1="9" y1="21" x2="9" y2="9" />
-                    {" "}
-                  </svg>
-                  {" "}
-                </div>
-                {" "}
-                <div className="content">
-                  {" "}
-                  <h4 className="title">
-                    <a href="#">
-                      {"Frontend Development"}
-                    </a>
-                  </h4>
-                  {" "}
-                  <p className="description">
-                    {"React, Next.js, JavaScript, HTML, CSS, Tailwind CSS."}
-                  </p>
-                  {" "}
-                  <a className="read-more-button" href="#">
-                    <i className="feather-arrow-right" />
-                  </a>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              <a className="over-link" href="#" />
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
-          {" "}
-          {" "}
-          <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="300" data-aos-once="true" className="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30 aos-init aos-animate">
-            {" "}
-            <div className="rn-service">
-              {" "}
-              <div className="inner">
-                {" "}
-                <div className="icon">
-                  {" "}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    {" "}
-                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
-                    {" "}
-                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
-                    {" "}
-                    <line x1="6" y1="6" x2="6.01" y2="6" />
-                    {" "}
-                    <line x1="6" y1="18" x2="6.01" y2="18" />
-                    {" "}
-                  </svg>
-                  {" "}
-                </div>
-                {" "}
-                <div className="content">
-                  {" "}
-                  <h4 className="title">
-                    <a href="#">
-                      {"Backend Development"}
-                    </a>
-                  </h4>
-                  {" "}
-                  <p className="description">
-                    {"Node.js, Express.js, PHP, MVC, SQL, CMS, NoSQL, API."}
-                  </p>
-                  {" "}
-                  <a className="read-more-button" href="#">
-                    <i className="feather-arrow-right" />
-                  </a>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              <a className="over-link" href="#" />
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
-          {" "}
-          {" "}
-          <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="500" data-aos-once="true" className="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30 aos-init aos-animate">
-            {" "}
-            <div className="rn-service">
-              {" "}
-              <div className="inner">
-                {" "}
-                <div className="icon">
-                  {" "}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    {" "}
-                    <circle cx="9" cy="21" r="1" />
-                    {" "}
-                    <circle cx="20" cy="21" r="1" />
-                    {" "}
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-                    {" "}
-                  </svg>
-                  {" "}
-                </div>
-                {" "}
-                <div className="content">
-                  {" "}
-                  <h4 className="title">
-                    <a href="#">
-                      {"E-Commerce Development"}
-                    </a>
-                  </h4>
-                  {" "}
-                  <p className="description">
-                    {"WooCommerce, Shopify, custom online stores."}
-                  </p>
-                  {" "}
-                  <a className="read-more-button" href="#">
-                    <i className="feather-arrow-right" />
-                  </a>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              <a className="over-link" href="#" />
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
-          {" "}
-          {" "}
-          <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="100" data-aos-once="true" className="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30 aos-init aos-animate">
-            {" "}
-            <div className="rn-service">
-              {" "}
-              <div className="inner">
-                {" "}
-                <div className="icon">
-                  {" "}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    {" "}
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                    {" "}
-                  </svg>
-                  {" "}
-                </div>
-                {" "}
-                <div className="content">
-                  {" "}
-                  <h4 className="title">
-                    <a href="#">
-                      {"Performance Optimization"}
-                    </a>
-                  </h4>
-                  {" "}
-                  <p className="description">
-                    {"Speed, SEO, Core Web Vitals improvements.\r\n                                    "}
-                  </p>
-                  {" "}
-                  <a className="read-more-button" href="#">
-                    <i className="feather-arrow-right" />
-                  </a>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              <a className="over-link" href="#" />
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
-          {" "}
-          {" "}
-          <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="300" data-aos-once="true" className="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30 aos-init aos-animate">
-            {" "}
-            <div className="rn-service">
-              {" "}
-              <div className="inner">
-                {" "}
-                <div className="icon">
-                  {" "}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    {" "}
-                    <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-3 3-3-3 3-3z" />
-                    {" "}
-                  </svg>
-                  {" "}
-                </div>
-                {" "}
-                <div className="content">
-                  {" "}
-                  <h4 className="title">
-                    <a href="#">
-                      {"Website Maintenance"}
-                    </a>
-                  </h4>
-                  {" "}
-                  <p className="description">
-                    {"Updates, security, bug fixes"}
-                  </p>
-                  {" "}
-                  <a className="read-more-button" href="#">
-                    <i className="feather-arrow-right" />
-                  </a>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              <a className="over-link" href="#" />
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
-          {" "}
-          {" "}
-          <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="500" data-aos-once="true" className="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30 aos-init aos-animate">
-            {" "}
-            <div className="rn-service">
-              {" "}
-              <div className="inner">
-                {" "}
-                <div className="icon">
-                  {" "}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    {" "}
-                    <line x1="22" y1="12" x2="2" y2="12" />
-                    {" "}
-                    <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
-                    {" "}
-                    <line x1="6" y1="16" x2="6.01" y2="16" />
-                    {" "}
-                    <line x1="10" y1="16" x2="10.01" y2="16" />
-                    {" "}
-                  </svg>
-                  {" "}
-                </div>
-                {" "}
-                <div className="content">
-                  {" "}
-                  <h4 className="title">
-                    <a href="#">
-                      {"Server Management"}
-                    </a>
-                  </h4>
-                  {" "}
-                  <p className="description">
-                    {"Hosting, SSL, Deployment, Backups"}
-                  </p>
-                  {" "}
-                  <a className="read-more-button" href="#">
-                    <i className="feather-arrow-right" />
-                  </a>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              <a className="over-link" href="#" />
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
-          {" "}
-        </div>
-        {" "}
+        <Link className={directory.allServices} href="/services">Explore all services &rarr;</Link>
       </div>
-      {" "}
-    </div>
+    </section>
   );
 }
 function ResumeSection() {
