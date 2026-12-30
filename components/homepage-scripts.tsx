@@ -12,11 +12,9 @@ const scripts = [
   "particles.js",
   "jquery-one-page-nav.js",
   "main.js",
-  "owl.carousel.js",
   "homepage-captcha.js",
   "portfolio-refresh.js",
   "dynamic-content.js",
-  "testimonial-slider.js",
   "mobile-sliders.js",
   "project-details.js",
 ];

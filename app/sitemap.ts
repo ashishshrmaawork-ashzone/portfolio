@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: siteUrl + "/services" },
+    { url: siteUrl + "/testimonials", changeFrequency: "weekly" },
     { url: siteUrl + "/website-cost-calculator" },
     ...services.map(service => ({ url: siteUrl + "/services/" + service.slug })),
     { url: siteUrl + "/", changeFrequency: "weekly", priority: 1 },

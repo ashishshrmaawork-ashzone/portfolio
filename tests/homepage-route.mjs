@@ -1,12 +1,22 @@
 import assert from "node:assert/strict";
 import { pageMetadata, siteUrl } from "../lib/seo.ts";
 import { calculateBudget } from "../lib/budget.ts";
+import { httpUrl, relatedProjects, tags } from "../lib/project-display.ts";
 import { services, relatedService } from "../lib/services.ts";
 import { access, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
+const sample = { slug: "sample", category: "Health", technologies: [
+  { name: "JS" }, { name: "Javascript" }, { name: "WordPress Development" },
+] };
+assert.deepEqual(tags(sample), ["WordPress", "JavaScript"]);
+assert.equal(httpUrl("javascript:alert(1)"), null);
+assert.equal(httpUrl("https://example.org"), "https://example.org/");
+const peer = { ...sample, slug: "peer", technologies: [] };
+const other = { ...sample, slug: "other", category: "Education" };
+assert.deepEqual(relatedProjects(sample, [other, sample, peer]), [peer, other]);
 assert.deepEqual(calculateBudget([30000, 2500, 1200, 250, 500]), { launch: 32500, recurring: 10200 });
 assert.deepEqual(calculateBudget([0, 0, 0, 0, 0]), { launch: 0, recurring: 0 });
 assert.equal(calculateBudget([-1, 0, 0, 0, 0]), null);
@@ -64,7 +74,7 @@ assert.match(homePortfolio, /id="portfolio"/);
 assert.match(homepage, /<HomePortfolioSection\s*\/>/);
 assert.doesNotMatch(homepage, /lorem\s+ipsum|exampleModalCenter|Ut rhoncus vestibulum/i);
 assert.doesNotMatch(homepage, /<PortfolioSection\s*\/>/);
-assert.match(homePortfolio, /ProjectGallery projects=\{projects\.slice\(0, 8\)\}/);
+assert.match(homePortfolio, /ProjectGallery projects=\{projects\.slice\(0, 6\)\}/);
 assert.match(homePortfolio, /\{projects\.length > 0 && <ProjectGallery/);
 assert.doesNotMatch(homePortfolio, /portfolio-01\.jpg|portfolio-02\.jpg|fallbackItems/);
 const projectGallery = await readFile(new URL("../components/project-gallery.tsx", import.meta.url), "utf8");
@@ -112,8 +122,10 @@ assert.match(contentScript, /type: quote \? 'quote' : 'contact'/);
 for (const collection of ["services", "projects", "workexperience", "education"]) {
   assert.ok(contentScript.includes(collection), `${collection} remains API-populated`);
 }
-const testimonialScript = await readFile(new URL("../public/assets/js/testimonial-slider.js", import.meta.url), "utf8");
-assert.match(testimonialScript, /collection\('testimonials'\)/, "testimonials remain API-populated");
+assert.match(homepage, /await getTestimonials\(\)/, "homepage loads reviews from WordPress on the server");
+assert.match(homepage, /<ReviewCards initial=\{items\}/);
+assert.doesNotMatch(homepage, /google-reviews-list|owl-carousel/);
+assert.ok(!scriptNames.includes("testimonial-slider.js"));
 assert.doesNotMatch(contentScript, /localPreview/);
 
 const config = await readFile(new URL("../next.config.ts", import.meta.url), "utf8");

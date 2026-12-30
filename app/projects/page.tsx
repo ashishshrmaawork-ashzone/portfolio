@@ -16,7 +16,6 @@ export default async function ProjectsPage() {
 
   return (
     <main className="portfolio-page">
-      <div className="portfolio-accent-band" aria-hidden="true" />
       <section className="portfolio-breadcrumb-band">
         <div className="portfolio-breadcrumb-shell">
           <nav className="portfolio-breadcrumbs" aria-label="Breadcrumb">
@@ -24,14 +23,14 @@ export default async function ProjectsPage() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">Portfolio</span>
           </nav>
-          <span className="portfolio-breadcrumb-eyebrow">SELECTED WORK</span>
-          <h1>My Portfolio</h1>
-          <p>Explore websites and digital projects I’ve built.</p>
+          <span className="portfolio-breadcrumb-eyebrow">ASHISH SHARMA</span>
+          <h1>Project portfolio</h1>
+          <p>Browse by technology or open a project to explore the design and development work.</p>
         </div>
       </section>
       <section className="portfolio-gallery-section" aria-labelledby="portfolio-heading">
         <h2 className="visually-hidden" id="portfolio-heading">Selected portfolio projects</h2>
-        <ProjectGallery projects={projects} />
+        <ProjectGallery projects={projects} browse />
         {!projects.length && <p>No projects have been published yet.</p>}
       </section>
     </main>

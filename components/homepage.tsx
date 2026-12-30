@@ -1,3 +1,6 @@
+import { getTestimonials } from "@/lib/wordpress";
+import { ReviewCards } from "./review-cards";
+import reviews from "./reviews.module.css";
 import hero from "./hero.module.css";
 import directory from "@/app/services/directory.module.css";
 import Link from "next/link";
@@ -147,250 +150,28 @@ function ResumeSection() {
   );
 }
 
-function TestimonialsSection() {
+async function TestimonialsSection() {
+  const items = await getTestimonials().catch(error => {
+    console.error("WordPress testimonials unavailable", error);
+    return null;
+  });
+
   return (
-<div className="rn-testimonial-area rn-section-gap section-separator" id="testimonial">
-      {" "}
-      <div className="container">
-        {" "}
-        <div className="row">
-          {" "}
-          <div className="col-lg-12">
-            {" "}
-            <div className="section-title text-center">
-              {" "}
-              <span className="subtitle">
-                {"Client testimonials"}
-              </span>
-              {" "}
-              <h2 className="title">
-                {"Good work. "}
-                <br />
-                {"Great partnerships."}
-              </h2>
-              {" "}
-              <p className="testimonial-intro">
-                {"A space for client stories, shared experiences and the details that make a difference."}
-              </p>
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
+    <section id="testimonial" className={reviews.section} aria-labelledby="reviews-title">
+      <div className={reviews.shell}>
+        <div className={reviews.heading}>
+          <span>Client testimonials</span>
+          <h2 id="reviews-title">What clients <em>say</em></h2>
         </div>
-        {" "}
-        <div className="row">
-          {" "}
-          <div className="col-lg-12">
-            {" "}
-            <div className="testimonial-carousel owl-carousel" id="google-reviews-list" aria-live="polite">
-              {" "}
-              {" "}
-              <div className="testimonial mt--50">
-                {" "}
-                <div className="inner">
-                  {" "}
-                  <div className="card-info google-review-brand">
-                    {" "}
-                    <div className="card-thumbnail">
-                      {" "}
-                      <img src="assets/images/portfolio-01.jpg" alt="Website performance optimization project" />
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="card-content">
-                      {" "}
-                      <span className="google-badge">
-                        {"G"}
-                      </span>
-                      {" "}
-                      <span className="subtitle mt--10">
-                        {"Google Business Profile"}
-                      </span>
-                      {" "}
-                      <h3 className="title">
-                        {"See what clients say"}
-                      </h3>
-                      {" "}
-                      <span className="designation">
-                        {"Real reviews • Verified on Google"}
-                      </span>
-                      {" "}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className="card-description">
-                    {" "}
-                    <div className="review-heading">
-                      {" "}
-                      <div className="google-mark" aria-hidden="true">
-                        {"G"}
-                      </div>
-                      {" "}
-                      <div>
-                        {" "}
-                        <span className="review-kicker">
-                          {"Reviews"}
-                        </span>
-                        {" "}
-                        <h3 className="title">
-                          {"Sharma House"}
-                        </h3>
-                        {" "}
-                      </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="title-area">
-                      {" "}
-                      <div className="title-info">
-                        {" "}
-                        <h3 className="title">
-                          {"Your experience matters"}
-                        </h3>
-                        {" "}
-                        <span className="date">
-                          {"Read genuine feedback on Google"}
-                        </span>
-                        {" "}
-                      </div>
-                      {" "}
-                      <span className="review-stars" aria-label="Google reviews">
-                        <span>
-                          {"★★★★★"}
-                        </span>
-                      </span>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="seperator" />
-                    {" "}
-                    <p className="discription">
-                      {"\r\n                                    Explore the latest customer feedback, service experience and public business\r\n                                    information directly on the Google Business Profile.\r\n                                "}
-                    </p>
-                    {" "}
-                    <a className="google-review-button" href="https://www.google.com/maps/place/Sharma+House+Ganga+Sagar+Scheme/@26.9188671,75.6531865,13z/data=!4m10!1m2!2m1!1ssharma+house+ganga+sagar+scheme!3m6!1s0x396c4da605679271:0x3d5f81095ee51a04!8m2!3d26.9188671!4d75.7294042!15sCh9zaGFybWEgaG91c2UgZ2FuZ2Egc2FnYXIgc2NoZW1lWiEiH3NoYXJtYSBob3VzZSBnYW5nYSBzYWdhciBzY2hlbWWSAR1jb21wdXRlcl9zdXBwb3J0X2FuZF9zZXJ2aWNlc-ABAA!16s%2Fg%2F11fp42yrlb?entry=ttu&g_ep=EgoyMDI2MDkyMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
-                      {"\r\n                                    View reviews on Google "}
-                      <i className="feather-arrow-up-right" />
-                      {" "}
-                    </a>
-                    {" "}
-                  </div>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              {" "}
-              <div className="testimonial mt--50">
-                {" "}
-                <div className="inner">
-                  {" "}
-                  <div className="card-info google-review-brand">
-                    {" "}
-                    <div className="card-thumbnail">
-                      {" "}
-                      <img src="assets/images/portfolio-02.jpg" alt="Full stack web application project" />
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="card-content">
-                      {" "}
-                      <span className="google-badge">
-                        {"G"}
-                      </span>
-                      {" "}
-                      <span className="subtitle mt--10">
-                        {"Public feedback"}
-                      </span>
-                      {" "}
-                      <h3 className="title">
-                        {"Trusted by clients"}
-                      </h3>
-                      {" "}
-                      <span className="designation">
-                        {"Open the listing to read reviews"}
-                      </span>
-                      {" "}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className="card-description">
-                    {" "}
-                    <div className="review-heading">
-                      {" "}
-                      <div className="google-mark" aria-hidden="true">
-                        {"G"}
-                      </div>
-                      {" "}
-                      <div>
-                        {" "}
-                        <span className="review-kicker">
-                          {"Google Business Profile"}
-                        </span>
-                        {" "}
-                        <h3 className="title">
-                          {"Sharma House Ganga Sagar Scheme"}
-                        </h3>
-                        {" "}
-                      </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="title-area">
-                      {" "}
-                      <div className="title-info">
-                        {" "}
-                        <h3 className="title">
-                          {"Verified public profile"}
-                        </h3>
-                        {" "}
-                        <span className="date">
-                          {"Services • Location • Client feedback"}
-                        </span>
-                        {" "}
-                      </div>
-                      {" "}
-                      <span className="review-stars" aria-label="Google reviews">
-                        <span>
-                          {"★★★★★"}
-                        </span>
-                      </span>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className="seperator" />
-                    {" "}
-                    <p className="discription">
-                      {"\r\n                                    Visit the listing to see the latest reviews and learn more before starting\r\n                                    your next project.\r\n                                "}
-                    </p>
-                    {" "}
-                    <a className="google-review-button" href="https://www.google.com/maps/search/?api=1&query=Sharma+House+Ganga+Sagar+Scheme" target="_blank" rel="noopener noreferrer">
-                      {"\r\n                                    Open Google profile "}
-                      <i className="feather-arrow-up-right" />
-                      {" "}
-                    </a>
-                    {" "}
-                  </div>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
-        </div>
-        {" "}
+        <ReviewCards initial={items} />
+        <a className={reviews.google} href="https://www.google.com/maps/place/Sharma+House+Ganga+Sagar+Scheme/@26.9188671,75.6531865,13z/data=!4m10!1m2!2m1!1ssharma+house+ganga+sagar+scheme!3m6!1s0x396c4da605679271:0x3d5f81095ee51a04!8m2!3d26.9188671!4d75.7294042!15sCh9zaGFybWEgaG91c2UgZ2FuZ2Egc2FnYXIgc2NoZW1lWiEiH3NoYXJtYSBob3VzZSBnYW5nYSBzYWdhciBzY2hlbWWSAR1jb21wdXRlcl9zdXBwb3J0X2FuZF9zZXJ2aWNlc-ABAA!16s%2Fg%2F11fp42yrlb" target="_blank" rel="noopener noreferrer">
+          View reviews on Google <span aria-hidden="true">&#8599;</span>
+        </a>
       </div>
-      {" "}
-    </div>
+    </section>
   );
 }
+
 function ContactSection() {
   return (
 <div className="rn-contact-area rn-section-gap section-separator" id="contacts">

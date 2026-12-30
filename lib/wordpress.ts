@@ -28,6 +28,10 @@ export interface PortfolioProject {
   content: string;
   thumbnail_image: string;
   detail_image: string;
+  mobile_image?: string;
+  live_url?: string;
+  website_url?: string;
+  project_url?: string;
   client: string;
   year: string;
   technologies: PortfolioTerm[];
@@ -75,6 +79,7 @@ function removePlaceholderResumeCopy(entries: ResumeEntry[]): ResumeEntry[] {
 
 export interface Testimonial {
   id: number;
+  date?: string;
   title: string;
   designation: string;
   review_title: string;

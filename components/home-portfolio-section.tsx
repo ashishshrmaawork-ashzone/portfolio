@@ -42,12 +42,12 @@ export function HomePortfolioSection() {
         <div className="row">
           <div className="col-lg-12">
             <div className="section-title text-center">
-              <span className="subtitle">Visit my portfolio and keep your feedback</span>
-              <h2 className="title">My Portfolio</h2>
+              <span className="subtitle">Portfolio</span>
+              <h2 className="title">Selected work</h2>
             </div>
           </div>
         </div>
-        {projects.length > 0 && <ProjectGallery projects={projects.slice(0, 8)} />}
+        {projects.length > 0 && <ProjectGallery projects={projects.slice(0, 6)} />}
         {loaded && projects.length === 0 && (
           <p className="text-center" role="status">
             No projects published yet.
