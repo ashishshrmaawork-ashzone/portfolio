@@ -28,7 +28,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #68748a;
+  color: var(--ash-muted);
   font-size: 12px;
 }
 
@@ -37,7 +37,7 @@
   padding: 0 18px;
   border: 0;
   border-radius: 6px;
-  background: #315ee7;
+  background: var(--ash-primary);
   color: #fff;
   cursor: pointer;
   font: inherit;
@@ -46,7 +46,7 @@
 }
 
 .downloadButton:hover {
-  background: #244bc4;
+  background: var(--ash-hover);
 }
 
 .resume {
@@ -64,7 +64,7 @@
   justify-content: space-between;
   gap: 30px;
   padding-bottom: 26px;
-  border-bottom: 2px solid #315ee7;
+  border-bottom: 2px solid var(--ash-primary);
 }
 
 .identity {
@@ -72,7 +72,7 @@
 }
 
 .eyebrow {
-  color: #315ee7;
+  color: var(--ash-primary);
   font-family: Consolas, "Courier New", monospace;
   font-size: 10px;
   font-weight: 700;
@@ -182,7 +182,7 @@
 .projectHeading p {
   flex: 0 0 auto;
   margin: 0;
-  color: #68748a;
+  color: var(--ash-muted);
   font-size: 12px;
   text-align: right;
 }
@@ -215,7 +215,7 @@
 
 .projectHeading h3 a:hover,
 .backLink:hover {
-  color: #315ee7;
+  color: var(--ash-primary);
 }
 
 .projectHeading p {
@@ -224,14 +224,14 @@
 
 .projectTech {
   margin: 6px 0 0;
-  color: #315ee7;
+  color: var(--ash-primary);
   font-size: 11px;
   font-weight: 600;
 }
 
 .emptyState {
   margin: 0;
-  color: #68748a;
+  color: var(--ash-muted);
   font-size: 12px;
 }
 

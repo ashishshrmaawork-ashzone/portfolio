@@ -1,3 +1,5 @@
+import styles from "../blog.module.css";
+import { BlogCard, articleSummary } from "@/components/blog-card";
 import { pageMetadata } from "@/lib/seo";
 import { relatedService } from "@/lib/services";
 import { DetailSchema } from "@/components/detail-schema";
@@ -35,54 +37,79 @@ export default async function BlogArticlePage({
 
   const title = plainText(post.title);
   const service = relatedService([title, post.category, plainText(post.excerpt)].join(" "));
-  const paragraphs = plainText(post.content)
-    .split(/\n{2,}/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
+  const summary = articleSummary(post);
+  const hasHeadings = /<h[2-6]\b/i.test(post.content);
+  const blocks = post.content
+    .split(/(<h[2-6]\b[^>]*>[\s\S]*?<\/h[2-6]>)/gi)
+    .flatMap(part => {
+      const heading = /^<h[2-6]\b/i.test(part);
+      return plainText(part).split(/\n{2,}/).map(text => ({ text: text.trim(), heading }));
+    })
+    .filter(block => block.text)
+    .map((block, index) => ({
+      ...block,
+      id: "section-" + index,
+      heading: block.heading || (!hasHeadings && !post.date && index % 2 === 0 && block.text.length < 70),
+    }));
+  const headings = blocks.filter(block => block.heading);
+  const related = posts.filter(item => item.slug !== slug)
+    .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
+    .slice(0, 3);
 
   return (
-    <main id="blog-main">
+    <main className={styles.page} id="blog-main">
       <DetailSchema section="blog" title={title} slug={slug} date={post.date} image={post.featured_image} />
-      <section className="breadcrumb-band">
-        <div className="shell">
-          <nav className="breadcrumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span aria-hidden="true">/</span>
-            <Link href="/blog">Blog</Link><span aria-hidden="true">/</span>
-            <span aria-current="page">{title}</span>
+      <header className={styles.hero}>
+        <div className={styles.shell}>
+          <nav className={styles.crumbs} aria-label="Breadcrumb">
+            <Link href="/">Home</Link> / <Link href="/blog">Blog</Link> / <span aria-current="page">{title}</span>
           </nav>
-          <span className="eyebrow">{post.category}</span>
+          <span className={styles.kicker}>{summary.category}</span>
           <h1>{title}</h1>
-          <p>{plainText(post.excerpt)}</p>
+          {post.excerpt && <p>{plainText(post.excerpt)}</p>}
+          <div className={styles.byline}>
+            <span aria-hidden="true">AS</span> Ashish Sharma
+            {summary.date && <time dateTime={post.date}>{summary.date}</time>}
+            <small>{summary.minutes} min read</small>
+          </div>
         </div>
-      </section>
-      <section className="shell article-section">
-        {post.featured_image && <img className="article-cover" src={post.featured_image} alt="" width="1200" height="600" />}
-        <article className="article-layout">
-          <div id="article-body">
-            {paragraphs.map((paragraph, index) => <p key={`${index}-${paragraph.slice(0, 30)}`}>{paragraph}</p>)}
-          </div>
-          <aside className="article-sidebar">
-            <h2>Keep exploring</h2>
-            <p><Link href={"/services/" + service.slug}>{service.name}</Link></p>
-            <p><Link href="/website-cost-calculator">Estimate website costs</Link></p>
-            <Link className="text-link" href="/blog">All articles →</Link>
-            <p>Interested in a project? <Link href="/#contacts">Get in touch</Link>.</p>
+      </header>
+      <div className={styles.shell}>
+        <div className={styles.layout}>
+          <article className={styles.body} aria-label={title}>
+            {post.featured_image && <img src={post.featured_image} alt="" width="1200" height="620" />}
+            {blocks.map(({ heading, text, id }) => heading
+              ? <h2 key={id} id={id}>{text}</h2>
+              : <p key={id}>{text}</p>)}
+          </article>
+          <aside className={styles.sidebar}>
+            {headings.length > 0 && (
+              <nav aria-label="On this page">
+                <h2>On this page</h2>
+                {headings.map(({ id, text }) => <a key={id} href={"#" + id}>{text}</a>)}
+              </nav>
+            )}
+            <div>
+              <h2>Useful links</h2>
+              <Link href={"/services/" + service.slug}>{service.name} →</Link>
+              <Link href="/website-cost-calculator">Website cost calculator →</Link>
+              <Link href="/blog">All articles →</Link>
+            </div>
           </aside>
-        </article>
-        <section className="related-section">
-          <div className="related-heading"><h2>More articles</h2><Link className="text-link" href="/blog">All articles →</Link></div>
-          <div className="blog-grid">
-            {posts.filter((item) => item.slug !== post.slug).slice(0, 3).map((item) => (
-              <article className="blog-card" key={item.id}>
-                <Link className="blog-card-link" href={`/blog/${encodeURIComponent(item.slug)}`}>
-                  {item.featured_image && <img src={item.featured_image} alt="" width="800" height="500" loading="lazy" />}
-                  <div className="blog-card-body"><span className="eyebrow">{item.category}</span><h2>{plainText(item.title)}</h2><p>{plainText(item.excerpt)}</p></div>
-                </Link>
-              </article>
-            ))}
-          </div>
+        </div>
+        <section className={styles.cta}>
+          <h2>Have a project in mind?</h2>
+          <Link href="/#contacts">Discuss your project →</Link>
         </section>
-      </section>
+        {related.length > 0 && (
+          <section className={styles.related}>
+            <h2>More articles</h2>
+            <div className={styles.grid}>
+              {related.map(item => <BlogCard key={item.id} post={articleSummary(item)} />)}
+            </div>
+          </section>
+        )}
+      </div>
     </main>
   );
 }

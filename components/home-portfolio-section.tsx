@@ -1,40 +1,9 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { ProjectGallery } from "@/components/project-gallery";
-import type { PortfolioProject } from "@/lib/wordpress";
+import { getProjects } from "@/lib/wordpress";
 
-export function HomePortfolioSection() {
-  const [projects, setProjects] = useState<PortfolioProject[]>([]);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadProjects() {
-      try {
-        const response = await fetch("/api/portfolio/projects", {
-          signal: controller.signal,
-        });
-        if (!response.ok) return;
-
-        const result: unknown = await response.json();
-        if (Array.isArray(result)) {
-          setProjects(result as PortfolioProject[]);
-        }
-      } catch (error) {
-        if (!controller.signal.aborted) {
-          console.error("Portfolio projects failed to load.", error);
-        }
-      } finally {
-        if (!controller.signal.aborted) setLoaded(true);
-      }
-    }
-
-    void loadProjects();
-    return () => controller.abort();
-  }, []);
+export async function HomePortfolioSection() {
+  const projects = await getProjects(60);
 
   return (
     <section className="rn-portfolio-area rn-section-gap section-separator" id="portfolio">
@@ -48,7 +17,7 @@ export function HomePortfolioSection() {
           </div>
         </div>
         {projects.length > 0 && <ProjectGallery projects={projects.slice(0, 6)} />}
-        {loaded && projects.length === 0 && (
+        {projects.length === 0 && (
           <p className="text-center" role="status">
             No projects published yet.
           </p>

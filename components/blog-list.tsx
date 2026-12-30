@@ -1,65 +1,72 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import type { BlogPost } from "@/lib/wordpress";
-import { plainText } from "@/lib/wordpress";
+import { useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation";
+import { articlePage, blogHref } from "@/lib/blog-view";
+import { BlogCard, type ArticleSummary } from "./blog-card";
+import styles from "@/app/blog/blog.module.css";
 
-export function BlogList({ posts }: { posts: BlogPost[] }) {
-  const [category, setCategory] = useState("All");
-  const [query, setQuery] = useState("");
-  const search = query.trim().toLowerCase();
-  const categories = useMemo(
-    () => ["All", ...new Set(posts.map((post) => post.category).filter(Boolean))],
-    [posts],
+function Search({ initial, category }: { initial: string; category: string }) {
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (input.current && document.activeElement !== input.current) input.current.value = initial;
+  }, [initial]);
+  return (
+    <label className={styles.search}>
+      <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+      </svg>
+      <input type="search" ref={input} aria-label="Search articles" placeholder="Search articles" defaultValue={initial}
+        onChange={event => {
+          window.history.replaceState(null, "", blogHref(1, event.target.value, category));
+        }} />
+    </label>
   );
-  const visiblePosts = posts.filter(
-    (post) => (category === "All" || post.category === category) &&
-      (!search || plainText([post.title, post.category, post.excerpt].join(" ")).toLowerCase().includes(search)),
-  );
+}
+
+export function BlogList({ posts }: { posts: ArticleSummary[] }) {
+  const params = useSearchParams();
+  const query = params.get("q") || "";
+  const category = params.get("category") || "";
+  const categories = ["", ...new Set(posts.map(post => post.category).filter(Boolean))];
+  const { items, page, pages, total, start } = articlePage(posts, query, category, params.get("page") || "");
+  const numbers = Array.from({ length: pages }, (_, n) => n + 1)
+    .filter(n => n === 1 || n === pages || Math.abs(n - page) <= 1);
+  const href = (n: number) => blogHref(n, query, category) + "#articles";
 
   return (
-    <section className="shell blog-section" aria-label="Articles">
-      <label className="article-search">Search articles
-        <input type="search" placeholder="Search by title, topic or summary" value={query}
-          onChange={event => setQuery(event.target.value)} />
-      </label>
-      <div className="blog-toolbar">
-        <div className="blog-filters" role="group" aria-label="Filter articles">
-          {categories.map((item) => (
-            <button
-              aria-pressed={category === item}
-              key={item}
-              onClick={() => setCategory(item)}
-              type="button"
-            >
-              {item === "All" ? "All articles" : item}
-            </button>
-          ))}
-        </div>
-        <span id="article-count" role="status" aria-live="polite">
-          {visiblePosts.length} {visiblePosts.length === 1 ? "article" : "articles"}
-        </span>
-      </div>
-      <div className="blog-grid">
-        {visiblePosts.map((post) => (
-          <article className="blog-card" key={post.id}>
-            <Link className="blog-card-link" href={`/blog/${encodeURIComponent(post.slug)}`}>
-              {post.featured_image && <img src={post.featured_image} alt="" width="800" height="500" loading="lazy" />}
-              <div className="blog-card-body">
-                <span className="eyebrow">{post.category}</span>
-                <h2>{plainText(post.title)}</h2>
-                <p>{plainText(post.excerpt)}</p>
-                <span className="text-link">Read article ↗</span>
-              </div>
+    <section id="articles" className={styles.list} aria-label="Articles">
+      <div className={styles.toolbar}>
+        <nav className={styles.filters} aria-label="Article categories">
+          {categories.map(item => (
+            <Link key={item} href={blogHref(1, query, item)} scroll={false}
+              aria-current={item === category ? "page" : undefined}>
+              {item || "All articles"}
             </Link>
-          </article>
-        ))}
+          ))}
+        </nav>
+        <Search initial={query} category={category} />
       </div>
-      {!visiblePosts.length && (posts.length ? <button className="text-link" type="button"
-        onClick={() => { setCategory("All"); setQuery(""); }}>No matches. Clear search and filters</button>
-        : <p>No articles have been published yet.</p>)}
-      <p>Planning a project? <Link href="/website-cost-calculator">Calculate your website budget →</Link></p>
+      <p role="status" className={styles.count}>
+        {total > 0 ? `Showing ${start + 1}–${start + items.length} of ${total} ${total === 1 ? "article" : "articles"}` : "No matching articles"}
+      </p>
+      <div className={styles.grid}>
+        {items.map(post => <BlogCard key={post.id} post={post} />)}
+      </div>
+      {!total && <Link className={styles.reset} href="/blog" scroll={false}>Clear search and filters</Link>}
+      {pages > 1 && (
+        <nav className={styles.pagination} aria-label="Blog pages">
+          {page > 1 && <Link aria-label="Previous page" rel="prev" href={href(page - 1)}>←</Link>}
+          {numbers.map((n, index) => (
+            <span key={n}>
+              {index > 0 && n - numbers[index - 1] > 1 && <span aria-hidden="true">…</span>}
+              <Link href={href(n)} aria-label={"Page " + n} aria-current={n === page ? "page" : undefined}>{n}</Link>
+            </span>
+          ))}
+          {page < pages && <Link aria-label="Next page" rel="next" href={href(page + 1)}>→</Link>}
+        </nav>
+      )}
     </section>
   );
 }

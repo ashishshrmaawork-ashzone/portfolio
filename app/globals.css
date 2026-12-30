@@ -1,3 +1,15 @@
+:root {
+  --ash-primary: #4945cf;
+  --ash-hover: #342d9e;
+  --ash-link: #3e36b5;
+  --ash-ink: #152444;
+  --ash-muted: #50617b;
+  --ash-tint: #eeefff;
+  --ash-wash: #f6f8fd;
+  --ash-line: #dce2f1;
+  --ash-night: #111d3c;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -18,7 +30,7 @@
   border: 1px solid #a6b7d3;
   border-radius: 10px;
   background: white;
-  color: #102952;
+  color: var(--ash-ink);
   font: 400 16px "Segoe UI", sans-serif;
 }
 

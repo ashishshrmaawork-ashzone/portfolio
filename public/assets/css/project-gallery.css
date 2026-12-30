@@ -1,11 +1,11 @@
 .portfolio-page {
   min-height: 70vh;
-  background: #f7faff;
+  background: var(--ash-wash);
 }
 
 .portfolio-accent-band {
   height: 34px;
-  background: linear-gradient(100deg, #2563eb 0 24%, #102952 24% 100%);
+  background: linear-gradient(100deg, var(--ash-primary) 0 24%, var(--ash-ink) 24% 100%);
 }
 
 .portfolio-breadcrumb-band {
@@ -25,17 +25,17 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 11px;
-  color: #6b7d94;
+  color: var(--ash-muted);
   font-size: 12px;
 }
 
 .portfolio-breadcrumbs a {
-  color: #2563eb;
+  color: var(--ash-primary);
   text-decoration: none;
 }
 
 .portfolio-breadcrumbs a:hover {
-  color: #102952;
+  color: var(--ash-ink);
   text-decoration: underline;
 }
 
@@ -45,7 +45,7 @@
 }
 
 .portfolio-breadcrumb-eyebrow {
-  color: #2563eb;
+  color: var(--ash-primary);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -54,7 +54,7 @@
 .portfolio-breadcrumb-band h1 {
   max-width: 860px;
   margin: 8px 0;
-  color: #173354;
+  color: var(--ash-ink);
   font-size: clamp(30px, 4vw, 46px);
   font-weight: 700;
   line-height: 1.15;
@@ -62,7 +62,7 @@
 
 .portfolio-breadcrumb-band p {
   margin: 0;
-  color: #62758c;
+  color: var(--ash-muted);
   font-size: 15px;
 }
 
@@ -79,7 +79,7 @@
 
 .dynamic-content-status {
   margin: 10px 0;
-  color: #62758c;
+  color: var(--ash-muted);
   font-size: 12px;
 }
 
@@ -90,7 +90,7 @@
   max-width: none;
   margin-inline: auto;
   overflow: hidden;
-  background: #102952;
+  background: var(--ash-ink);
 }
 
 #portfolio .project-gallery {
@@ -103,7 +103,7 @@
   aspect-ratio: 0.96;
   overflow: hidden;
   border: 2px solid rgb(255 255 255 / 92%);
-  background: #173354;
+  background: var(--ash-ink);
   color: #fff;
 }
 
@@ -209,9 +209,9 @@
   justify-content: center;
   min-width: 0;
   padding: 10px 16px;
-  border: 1px solid #2563eb;
+  border: 1px solid var(--ash-primary);
   border-radius: 999px;
-  background: #2563eb;
+  background: var(--ash-primary);
   color: #fff;
   font: inherit;
   font-size: 12px;
@@ -228,7 +228,7 @@
 
 .portfolio-detail-page {
   min-height: 70vh;
-  background: #f7faff;
+  background: var(--ash-wash);
 }
 
 .portfolio-detail-shell {
@@ -242,7 +242,7 @@
 
 .portfolio-detail-page .project-intro h1 {
   margin: 10px 0 0;
-  color: #173354;
+  color: var(--ash-ink);
   font-weight: 700;
 }
 
@@ -446,7 +446,7 @@
 
 .portfolio-detail-page .project-overview h2,
 .portfolio-detail-page .project-summary h2 {
-  color: #173354;
+  color: var(--ash-ink);
 }
 
 .portfolio-detail-page .project-summary {
@@ -462,16 +462,16 @@
 }
 
 .portfolio-detail-page .project-cta h2 {
-  color: #173354;
+  color: var(--ash-ink);
 }
 
 .portfolio-detail-page .project-pager a {
   border-color: #dce5f2;
-  color: #173354;
+  color: var(--ash-ink);
 }
 
 .portfolio-detail-page .project-pager a:hover {
-  color: #2563eb;
+  color: var(--ash-primary);
 }
 
 @media (max-width: 900px) {
@@ -576,7 +576,7 @@
   background: radial-gradient(ellipse at 88% 20%, #d5dbff, transparent 58%), linear-gradient(120deg,#fff,#eef3ff);
 }
 .portfolio-page .portfolio-breadcrumb-shell { width: min(1200px, 90%); padding-bottom: 40px; }
-.portfolio-page .portfolio-breadcrumb-band h1 { color: #172957; font-size: clamp(36px,5vw,62px); letter-spacing: -.045em; }
+.portfolio-page .portfolio-breadcrumb-band h1 { color: var(--ash-ink); font-size: clamp(36px,5vw,62px); letter-spacing: -.045em; }
 .portfolio-page .portfolio-breadcrumb-band p { font-size: 17px; color: #465675; max-width: 60ch; }
 .portfolio-page .portfolio-gallery-section { padding-top: 8px; }
 .portfolio-detail-page .portfolio-breadcrumb-shell { padding-bottom: 0; }

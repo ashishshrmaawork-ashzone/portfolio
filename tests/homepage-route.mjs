@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { pageMetadata, siteUrl } from "../lib/seo.ts";
 import { calculateBudget } from "../lib/budget.ts";
+import { articlePage, blogHref } from "../lib/blog-view.ts";
 import { httpUrl, relatedProjects, tags } from "../lib/project-display.ts";
 import { services, relatedService } from "../lib/services.ts";
 import { access, readFile } from "node:fs/promises";
@@ -8,6 +9,18 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
+const articles = Array.from({ length: 19 }, (_, id) => ({
+  id, title: "Post " + id, category: id < 10 ? "Design" : "Planning", excerpt: "Mobile",
+}));
+for (const [count, expected] of [[0, 0], [9, 1], [10, 2], [18, 2], [19, 3]]) {
+  const result = articlePage(articles.slice(0, count), "", "", "1");
+  assert.equal(result.pages, expected);
+  assert.equal(result.items.length, Math.min(count, 9));
+}
+assert.deepEqual(articlePage(articles, "", "", "3").items, articles.slice(18));
+assert.deepEqual(articlePage(articles, "mobile", "Design", "2").items, [articles[9]]);
+assert.equal(articlePage(articles, "missing", "", "1").total, 0);
+assert.equal(blogHref(2, "web design", "UI & UX"), "/blog?q=web+design&category=UI+%26+UX&page=2");
 const sample = { slug: "sample", category: "Health", technologies: [
   { name: "JS" }, { name: "Javascript" }, { name: "WordPress Development" },
 ] };
@@ -70,6 +83,11 @@ assert.doesNotMatch(chrome, /return children;/);
 assert.match(homepage, /<HomepageScripts\s*\/>/);
 assert.doesNotMatch(homepage, /dangerouslySetInnerHTML|homepageMarkup|String\.raw|<style\b/i);
 const homePortfolio = await readFile(new URL("../components/home-portfolio-section.tsx", import.meta.url), "utf8");
+const sharedHeader = await readFile(new URL("../components/site-header.tsx", import.meta.url), "utf8");
+assert.ok(sharedHeader.includes('["/resume", "Resume", "nav_resume"]'));
+assert.doesNotMatch(sharedHeader, /#resume/);
+assert.match(homePortfolio, /await getProjects\(60\)/);
+assert.doesNotMatch(homePortfolio, /useEffect|useState/);
 assert.match(homePortfolio, /id="portfolio"/);
 assert.match(homepage, /<HomePortfolioSection\s*\/>/);
 assert.doesNotMatch(homepage, /lorem\s+ipsum|exampleModalCenter|Ut rhoncus vestibulum/i);

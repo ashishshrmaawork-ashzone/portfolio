@@ -1,29 +1,46 @@
+﻿import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { loadSiteSettings, getBlogPosts } from "@/lib/wordpress";
-import Link from "next/link";
+import { getBlogPosts, loadSiteSettings } from "@/lib/wordpress";
+import { articleSummary } from "@/components/blog-card";
 import { BlogList } from "@/components/blog-list";
+import { blogHref } from "@/lib/blog-view";
+import styles from "./blog.module.css";
 
-export const metadata = pageMetadata({
-  path: "/blog",
-  title: "Web Development Blog | Ashish Sharma",
-  description: "Notes on planning, design and building better digital experiences.",
-});
+type Props = { searchParams: Promise<{ page?: string | string[] }> };
 
-export default async function BlogPage() {
+export async function generateMetadata({ searchParams }: Props) {
+  const { page } = await searchParams;
+  const number = typeof page === "string" && /^[1-9]\d*$/.test(page) && Number.isSafeInteger(+page) ? +page : 1;
+  const base = { path: "/blog", title: "Web Development Blog" };
+  return pageMetadata({
+    path: number === 1 ? base.path : blogHref(number),
+    title: base.title + (number > 1 ? " – Page " + number : "") + " | Ashish Sharma",
+    description: "Practical articles by Ashish Sharma on website planning, mobile design, web development and launch checklists.",
+  });
+}
+
+export default async function BlogPage({ searchParams }: Props) {
+  await searchParams;
   const [posts, settings] = await Promise.all([getBlogPosts(), loadSiteSettings()]);
   return (
-    <main id="blog-main">
-      <section className="breadcrumb-band">
-        <div className="shell">
-          <nav className="breadcrumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Blog</span>
+    <main className={styles.page} id="blog-main">
+      <header className={styles.hero}>
+        <div className={styles.shell}>
+          <nav className={styles.crumbs} aria-label="Breadcrumb">
+            <Link href="/">Home</Link> / <span aria-current="page">Blog</span>
           </nav>
-          <span className="eyebrow">{settings.blog_eyebrow ?? "Articles"}</span>
-          <h1>{settings.blog_title ?? "Ideas for better digital experiences."}</h1>
-          <p>{settings.blog_intro ?? "Notes on building better websites."}</p>
+          <span className={styles.kicker}>{settings.blog_eyebrow || "Ashish Sharma · Blog"}</span>
+          <h1>{settings.blog_title || <>Web development <em>notes</em></>}</h1>
+          <p>{settings.blog_intro || "Practical guides to planning, building and launching your website."}</p>
         </div>
-      </section>
-      <BlogList posts={posts} />
+      </header>
+      <div className={styles.shell}>
+        <BlogList posts={posts.map(articleSummary)} />
+        <section className={styles.cta}>
+          <h2>Planning a website?</h2>
+          <Link href="/website-cost-calculator">Estimate your budget →</Link>
+        </section>
+      </div>
     </main>
   );
 }

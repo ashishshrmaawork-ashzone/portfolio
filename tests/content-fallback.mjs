@@ -21,6 +21,8 @@ try {
   assert.equal(fallbackProjects[0].slug, "softart");
   assert.equal(fallbackPosts.length, 3);
   assert.equal(fallbackPosts[0].slug, "plan-your-website");
+  globalThis.fetch = async () => Response.json([{ slug: "hello-world", status: "publish" }]);
+  assert.deepEqual(await wordpress.getBlogPosts(), fallbackPosts);
 
   globalThis.fetch = async (input) => {
     const url = String(input);
@@ -77,6 +79,8 @@ try {
   };
   await wordpress.getProjects();
   assert.deepEqual(projectsCacheMode, { cache: undefined, revalidate: 0 });
+  await wordpress.getProjects(60);
+  assert.deepEqual(projectsCacheMode, { cache: undefined, revalidate: 60 });
 
   const resumeRequests = [];
   assert.equal(wordpress.isPlaceholderResumeCopy("<b>Lorem</b>&nbsp; ipsum"), true);

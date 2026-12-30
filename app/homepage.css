@@ -35,7 +35,7 @@
     border-radius: 50% !important;
     background: #ffffff !important;
     box-shadow: 0 6px 14px rgba(30, 64, 175, .1);
-    color: #2563eb !important;
+    color: var(--ash-primary) !important;
     font-size: 19px !important;
     transition: all .3s ease;
     margin: 0 !important;
@@ -43,9 +43,9 @@
 }
 
 .testimonial-carousel .owl-nav button:hover {
-    background: #2563eb !important;
+    background: var(--ash-primary) !important;
     color: #fff !important;
-    border-color: #2563eb !important;
+    border-color: var(--ash-primary) !important;
     transform: scale(1.08);
 }
 
@@ -64,7 +64,7 @@
 }
 
 .testimonial-carousel .owl-dot.active span {
-    background: #2563eb !important;
+    background: var(--ash-primary) !important;
 }
 
 
@@ -83,7 +83,7 @@
 
 
 ul.primary-menu.nav.nav-pills li.current a {
-    color: #2563eb !important;
+    color: var(--ash-primary) !important;
 }
 
 .quote-modal {
@@ -126,7 +126,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 
 .quote-icon i {
     font-size: 40px;
-    color: #2563eb;
+    color: var(--ash-primary);
 }
 
 .quote-header h2 {
@@ -161,7 +161,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 }
 
 .form-group label span {
-    color: #2563eb;
+    color: var(--ash-primary);
 }
 
 .form-group input,
@@ -195,7 +195,7 @@ ul.primary-menu.nav.nav-pills li.current a {
     height: 65px;
     border: none;
     border-radius: 12px;
-    background: linear-gradient(135deg,#1d4ed8,#3b82f6);
+    background: linear-gradient(135deg,var(--ash-hover),#3b82f6);
     color: #fff;
     font-size: 20px;
     font-weight: 600;
@@ -281,18 +281,18 @@ ul.primary-menu.nav.nav-pills li.current a {
 
 
 
-/* Modern blue portfolio theme */
+/* Homepage theme */
 :root {
-    --blue-900: #0b1f4d;
-    --blue-800: #123b84;
-    --blue-700: #1d4ed8;
-    --blue-600: #2563eb;
-    --blue-500: #3b82f6;
-    --blue-100: #dbeafe;
-    --ink: #10213f;
-    --muted: #60708c;
+    --blue-900: var(--ash-ink);
+    --blue-800: var(--ash-night);
+    --blue-700: var(--ash-hover);
+    --blue-600: var(--ash-primary);
+    --blue-500: #5853dc;
+    --blue-100: var(--ash-tint);
+    --ink: var(--ash-ink);
+    --muted: var(--ash-muted);
     --surface: #ffffff;
-    --page: #f5f8ff;
+    --page: var(--ash-wash);
     --line: #e4ebf7;
     --shadow-soft: 0 18px 50px rgba(35, 78, 145, .10);
 }
@@ -402,7 +402,7 @@ ul.primary-menu.nav.nav-pills li.current a {
     border: 0;
     border-radius: 12px;
     background: linear-gradient(135deg, var(--blue-700), var(--blue-500)) !important;
-    box-shadow: 0 12px 24px rgba(37, 99, 235, .22) !important;
+    box-shadow: 0 12px 24px rgba(73, 69, 207, .22) !important;
     color: #fff !important;
     transition: transform .25s ease, box-shadow .25s ease;
 }
@@ -410,7 +410,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 .rn-btn:hover,
 .quote-submit:hover {
     background: linear-gradient(135deg, var(--blue-800), var(--blue-600)) !important;
-    box-shadow: 0 16px 30px rgba(37, 99, 235, .30) !important;
+    box-shadow: 0 16px 30px rgba(73, 69, 207, .30) !important;
     transform: translateY(-3px);
 }
 
@@ -446,7 +446,7 @@ ul.primary-menu.nav.nav-pills li.current a {
     left: -190px;
     width: 380px;
     height: 380px;
-    border-color: rgba(37, 99, 235, .08);
+    border-color: rgba(73, 69, 207, .08);
     animation: hero-orbit 15s ease-in-out infinite reverse;
 }
 
@@ -522,7 +522,7 @@ ul.primary-menu.nav.nav-pills li.current a {
     max-width: 530px;
     margin-top: 24px;
     overflow: hidden;
-    border: 1px solid rgba(37, 99, 235, .18);
+    border: 1px solid rgba(73, 69, 207, .18);
     border-radius: 12px;
     background: rgba(11, 31, 77, .94);
     box-shadow: 0 12px 24px rgba(11, 31, 77, .12);
@@ -587,7 +587,7 @@ ul.primary-menu.nav.nav-pills li.current a {
     content: "</>";
     display: block;
     margin-top: 10px;
-    color: rgba(37, 99, 235, .42);
+    color: rgba(73, 69, 207, .42);
     font-family: "Courier New", monospace;
     font-size: 10px;
     font-weight: 700;
@@ -664,7 +664,7 @@ ul.primary-menu.nav.nav-pills li.current a {
     overflow: hidden;
     border: 1px solid rgba(147, 197, 253, .58);
     border-radius: 22px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(219, 234, 254, .82));
+    background: linear-gradient(145deg, rgba(255, 255, 255, .94), var(--ash-tint));
     box-shadow: 0 22px 55px rgba(35, 78, 145, .12);
 }
 
@@ -810,12 +810,12 @@ ul.primary-menu.nav.nav-pills li.current a {
     position: relative;
     overflow: hidden;
     background:
-        linear-gradient(rgba(37, 99, 235, .045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37, 99, 235, .045) 1px, transparent 1px),
-        linear-gradient(135deg, transparent 0 49.7%, rgba(37, 99, 235, .035) 50%, transparent 50.3%),
+        linear-gradient(rgba(73, 69, 207, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(73, 69, 207, .045) 1px, transparent 1px),
+        linear-gradient(135deg, transparent 0 49.7%, rgba(73, 69, 207, .035) 50%, transparent 50.3%),
         radial-gradient(circle at 8% 18%, rgba(96, 165, 250, .22), transparent 28%),
-        radial-gradient(circle at 92% 78%, rgba(37, 99, 235, .16), transparent 30%),
-        linear-gradient(135deg, #eaf2ff 0%, #f7faff 46%, #e2edff 100%);
+        radial-gradient(circle at 92% 78%, rgba(73, 69, 207, .16), transparent 30%),
+        linear-gradient(135deg, #eaf2ff 0%, var(--ash-wash) 46%, #e2edff 100%);
     background-size: 52px 52px, 52px 52px, 150px 150px, auto, auto, auto;
 }
 
@@ -823,7 +823,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 .rn-testimonial-area::after {
     content: "";
     position: absolute;
-    border: 1px solid rgba(37, 99, 235, .12);
+    border: 1px solid rgba(73, 69, 207, .12);
     border-radius: 50%;
     background: transparent !important;
     pointer-events: none;
@@ -859,10 +859,10 @@ ul.primary-menu.nav.nav-pills li.current a {
     right: 8%;
     width: 240px;
     height: 150px;
-    border: 1px solid rgba(37, 99, 235, .14);
+    border: 1px solid rgba(73, 69, 207, .14);
     border-radius: 18px;
     content: "</>  API  PHP  JS";
-    color: rgba(37, 99, 235, .2);
+    color: rgba(73, 69, 207, .2);
     font-family: "Courier New", monospace;
     font-size: 13px;
     font-weight: 700;
@@ -882,10 +882,10 @@ ul.primary-menu.nav.nav-pills li.current a {
     height: 8px;
     background: #60a5fa;
     box-shadow:
-        42px -28px 0 -1px rgba(37, 99, 235, .6),
+        42px -28px 0 -1px rgba(73, 69, 207, .6),
         84px -28px 0 -1px rgba(96, 165, 250, .55),
-        126px -28px 0 -1px rgba(37, 99, 235, .35),
-        42px -24px 0 -3px rgba(37, 99, 235, .25),
+        126px -28px 0 -1px rgba(73, 69, 207, .35),
+        42px -24px 0 -3px rgba(73, 69, 207, .25),
         84px -24px 0 -3px rgba(96, 165, 250, .22);
     animation: testimonial-code-pulse 5s ease-in-out infinite;
 }
@@ -934,7 +934,7 @@ ul.primary-menu.nav.nav-pills li.current a {
     flex-direction: column;
     justify-content: center;
     border-radius: 16px;
-    background: linear-gradient(155deg, #0b1f4d 0%, #16458f 58%, #2563eb 100%) !important;
+    background: linear-gradient(155deg, #0b1f4d 0%, #16458f 58%, var(--ash-primary) 100%) !important;
     box-shadow: 0 1px 3px rgba(11, 31, 77, .05);
     overflow: hidden;
 }
@@ -1043,11 +1043,11 @@ ul.primary-menu.nav.nav-pills li.current a {
     margin-top: 18px;
     padding: 11px 16px;
     border-radius: 10px;
-    background: #2563eb;
+    background: var(--ash-primary);
     color: #fff !important;
     font-size: 13px;
     font-weight: 800;
-    box-shadow: 0 5px 12px rgba(37, 99, 235, .14);
+    box-shadow: 0 5px 12px rgba(73, 69, 207, .14);
     transition: transform .2s ease, background .2s ease;
 }
 
@@ -1210,7 +1210,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 
 .review-quote-mark {
     margin-top: 24px;
-    color: #2563eb;
+    color: var(--ash-primary);
     font-family: Georgia, serif;
     font-size: 42px;
     line-height: .7;
@@ -1357,7 +1357,7 @@ ul.primary-menu.nav.nav-pills li.current a {
     height: 42px;
     border-radius: 12px;
     background: var(--blue-100);
-    color: rgba(37, 99, 235, .16);
+    color: rgba(73, 69, 207, .16);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 58px;
     font-weight: 700;
@@ -1465,7 +1465,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 }
 
 .rn-footer-area {
-    background: linear-gradient(145deg, #0b1f4d, #123b84);
+    background: linear-gradient(120deg, var(--ash-night), #202c57);
     border-top: 0;
     color: #dbeafe;
     padding-top: 78px;
@@ -1567,7 +1567,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 }
 
 .footer-socials a:hover {
-    background: #2563eb;
+    background: var(--ash-primary);
     border-color: #60a5fa;
     color: #fff;
 }
@@ -1841,7 +1841,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 .rn-service-area {
     background:
         radial-gradient(circle at 88% 20%, rgba(96, 165, 250, .18), transparent 20rem),
-        radial-gradient(circle at 8% 86%, rgba(37, 99, 235, .08), transparent 18rem),
+        radial-gradient(circle at 8% 86%, rgba(73, 69, 207, .08), transparent 18rem),
         linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
 }
 
@@ -1855,11 +1855,11 @@ ul.primary-menu.nav.nav-pills li.current a {
     border: 1px solid rgba(147, 197, 253, .5);
     border-radius: 16px;
     background:
-        linear-gradient(rgba(37, 99, 235, .06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37, 99, 235, .06) 1px, transparent 1px),
+        linear-gradient(rgba(73, 69, 207, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(73, 69, 207, .06) 1px, transparent 1px),
         rgba(255, 255, 255, .34);
     background-size: 28px 28px, 28px 28px, auto;
-    box-shadow: 0 18px 45px rgba(37, 99, 235, .07);
+    box-shadow: 0 18px 45px rgba(73, 69, 207, .07);
     color: rgba(29, 78, 216, .48);
     content: "const stack = [\A  'PHP', 'React', 'API'\A];";
     font-family: "Courier New", monospace;
@@ -1887,11 +1887,11 @@ ul.primary-menu.nav.nav-pills li.current a {
     min-width: 68px;
     height: 32px;
     padding: 0 13px;
-    border: 1px solid rgba(37, 99, 235, .26);
+    border: 1px solid rgba(73, 69, 207, .26);
     border-radius: 7px;
     background: rgba(239, 246, 255, .94);
-    box-shadow: 0 8px 18px rgba(37, 99, 235, .12);
-    color: #1d4ed8;
+    box-shadow: 0 8px 18px rgba(73, 69, 207, .12);
+    color: var(--ash-hover);
     font-family: "Courier New", monospace;
     font-size: 11px;
     font-weight: 700;
@@ -1986,11 +1986,11 @@ ul.primary-menu.nav.nav-pills li.current a {
     right: -70px;
     width: 360px;
     height: 240px;
-    border: 1px solid rgba(37, 99, 235, .12);
+    border: 1px solid rgba(73, 69, 207, .12);
     border-radius: 24px;
     background:
-        linear-gradient(90deg, transparent 49%, rgba(37, 99, 235, .08) 50%, transparent 51%),
-        linear-gradient(0deg, transparent 49%, rgba(37, 99, 235, .08) 50%, transparent 51%);
+        linear-gradient(90deg, transparent 49%, rgba(73, 69, 207, .08) 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(73, 69, 207, .08) 50%, transparent 51%);
     background-size: 38px 38px;
     transform: rotate(-12deg);
     opacity: .8;
@@ -1999,7 +1999,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 .rn-portfolio-area {
     background:
         radial-gradient(circle at 8% 18%, rgba(59, 130, 246, .13), transparent 22rem),
-        radial-gradient(circle at 92% 82%, rgba(37, 99, 235, .08), transparent 24rem),
+        radial-gradient(circle at 92% 82%, rgba(73, 69, 207, .08), transparent 24rem),
         linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
     overflow: hidden;
 }
@@ -2013,7 +2013,7 @@ ul.primary-menu.nav.nav-pills li.current a {
     top: 14%;
     right: -40px;
     padding: 14px 20px;
-    border: 1px solid rgba(37, 99, 235, .1);
+    border: 1px solid rgba(73, 69, 207, .1);
     border-radius: 10px;
     background: rgba(255, 255, 255, .38);
     color: rgba(29, 78, 216, .2);
@@ -2035,11 +2035,11 @@ ul.primary-menu.nav.nav-pills li.current a {
     border: 1px solid rgba(147, 197, 253, .5);
     border-radius: 16px;
     background:
-        linear-gradient(rgba(37, 99, 235, .06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37, 99, 235, .06) 1px, transparent 1px),
+        linear-gradient(rgba(73, 69, 207, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(73, 69, 207, .06) 1px, transparent 1px),
         rgba(255, 255, 255, .42);
     background-size: 28px 28px, 28px 28px, auto;
-    box-shadow: 0 18px 45px rgba(37, 99, 235, .07);
+    box-shadow: 0 18px 45px rgba(73, 69, 207, .07);
     color: rgba(29, 78, 216, .5);
     font-family: "Courier New", monospace;
     font-size: 11px;
@@ -2054,7 +2054,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 }
 
 .portfolio-code-line b {
-    color: #2563eb;
+    color: var(--ash-primary);
 }
 
 .portfolio-code-indent {
@@ -2080,11 +2080,11 @@ ul.primary-menu.nav.nav-pills li.current a {
     align-items: center;
     min-height: 30px;
     padding: 0 11px;
-    border: 1px solid rgba(37, 99, 235, .24);
+    border: 1px solid rgba(73, 69, 207, .24);
     border-radius: 7px;
     background: rgba(239, 246, 255, .92);
-    box-shadow: 0 8px 18px rgba(37, 99, 235, .1);
-    color: #1d4ed8;
+    box-shadow: 0 8px 18px rgba(73, 69, 207, .1);
+    color: var(--ash-hover);
     font-family: "Courier New", monospace;
     font-size: 10px;
     font-weight: 700;
@@ -2109,11 +2109,11 @@ ul.primary-menu.nav.nav-pills li.current a {
     right: 8%;
     width: 280px;
     height: 180px;
-    border: 1px solid rgba(37, 99, 235, .12);
+    border: 1px solid rgba(73, 69, 207, .12);
     border-radius: 16px;
     background:
-        linear-gradient(rgba(37, 99, 235, .08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37, 99, 235, .08) 1px, transparent 1px);
+        linear-gradient(rgba(73, 69, 207, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(73, 69, 207, .08) 1px, transparent 1px);
     background-size: 28px 28px;
     opacity: .8;
 }
@@ -2121,7 +2121,7 @@ ul.primary-menu.nav.nav-pills li.current a {
 .rn-contact-area {
     background:
         radial-gradient(circle at 80% 22%, rgba(96, 165, 250, .16), transparent 18rem),
-        linear-gradient(135deg, #f7faff, #eaf2ff);
+        linear-gradient(135deg, var(--ash-wash), #eaf2ff);
 }
 
 .rn-contact-area,
@@ -2141,7 +2141,7 @@ ul.primary-menu.nav.nav-pills li.current a {
     border: 1px solid rgba(191, 219, 254, .72);
     border-radius: 22px;
     background: rgba(255, 255, 255, .48);
-    box-shadow: 0 18px 45px rgba(37, 99, 235, .08);
+    box-shadow: 0 18px 45px rgba(73, 69, 207, .08);
     backdrop-filter: blur(8px);
 }
 
@@ -2322,7 +2322,8 @@ ul.primary-menu.nav.nav-pills li.current a {
 
 .rn-contact-area .form-group input::placeholder,
 .rn-contact-area .form-group textarea::placeholder {
-    color: #94a3b8;
+    color: #5c6a83;
+    opacity: 1;
 }
 
 .rn-contact-area .form-group input:focus,
@@ -2466,12 +2467,12 @@ ul.primary-menu.nav.nav-pills li.current a {
     right: 10%;
     width: 260px;
     height: 180px;
-    border: 1px solid rgba(37, 99, 235, .12);
+    border: 1px solid rgba(73, 69, 207, .12);
     border-radius: 18px;
     background:
         radial-gradient(circle at 20% 30%, #60a5fa 0 3px, transparent 4px),
-        radial-gradient(circle at 80% 70%, #2563eb 0 3px, transparent 4px),
-        linear-gradient(32deg, transparent 49.5%, rgba(37, 99, 235, .1) 50%, transparent 50.5%);
+        radial-gradient(circle at 80% 70%, var(--ash-primary) 0 3px, transparent 4px),
+        linear-gradient(32deg, transparent 49.5%, rgba(73, 69, 207, .1) 50%, transparent 50.5%);
     background-size: auto, auto, 90px 70px;
     opacity: .85;
 }
@@ -2525,8 +2526,8 @@ body.white-version::before {
     z-index: -1;
     inset: 0;
     background-image:
-        linear-gradient(rgba(37, 99, 235, .025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37, 99, 235, .025) 1px, transparent 1px);
+        linear-gradient(rgba(73, 69, 207, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(73, 69, 207, .025) 1px, transparent 1px);
     background-size: 64px 64px;
     content: "";
     pointer-events: none;
@@ -2544,7 +2545,7 @@ body.white-version::before {
     bottom: -1px;
     left: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, #60a5fa, #2563eb, transparent);
+    background: linear-gradient(90deg, transparent, #60a5fa, var(--ash-primary), transparent);
     content: "";
     opacity: .75;
 }
@@ -2562,7 +2563,7 @@ body.white-version::before {
 }
 
 .logo img {
-    filter: drop-shadow(0 6px 10px rgba(37, 99, 235, .22));
+    filter: drop-shadow(0 6px 10px rgba(73, 69, 207, .22));
 }
 
 .primary-menu {
@@ -2644,7 +2645,7 @@ body.white-version::before {
     height: 3px;
     margin: 18px auto 0;
     border-radius: 10px;
-    background: linear-gradient(90deg, #60a5fa, #2563eb);
+    background: linear-gradient(90deg, #60a5fa, var(--ash-primary));
     content: "";
 }
 
@@ -2669,7 +2670,7 @@ body.white-version::before {
     left: 0;
     width: 100%;
     height: 3px;
-    background: linear-gradient(90deg, transparent, #60a5fa, #2563eb, transparent);
+    background: linear-gradient(90deg, transparent, #60a5fa, var(--ash-primary), transparent);
     content: "";
     opacity: 0;
     transform: translateX(-35%);
@@ -2711,7 +2712,7 @@ body.white-version::before {
 }
 
 .rn-slider-area .content .description {
-    color: #536581;
+    color: var(--ash-muted);
 }
 
 .hero-proof div {

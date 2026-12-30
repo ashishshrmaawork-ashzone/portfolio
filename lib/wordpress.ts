@@ -214,7 +214,7 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
     );
     const posts = [firstPage.posts, ...laterPages.map((page) => page.posts)].flat();
 
-    return posts
+    const published = posts
       .filter(
         (post) =>
           post.status === "publish" &&
@@ -240,6 +240,7 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
           date: typeof post.date === "string" ? post.date : "",
         };
       });
+    return published.length ? published : fallbackBlogPosts;
   } catch (error) {
     console.error("WordPress blog unavailable; using saved articles.", error);
     return fallbackBlogPosts;
@@ -270,9 +271,9 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   return assertArray<Testimonial>(data, "testimonials");
 }
 
-export async function getProjects(): Promise<PortfolioProject[]> {
+export async function getProjects(revalidate = 0): Promise<PortfolioProject[]> {
   try {
-    const projectRequest = { next: { revalidate: 0 } };
+    const projectRequest = { next: { revalidate } };
     const firstPage = await requestJson<PortfolioPage>("/portfolio-page", projectRequest);
 
     if (
