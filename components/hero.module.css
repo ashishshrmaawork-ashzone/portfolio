@@ -58,3 +58,51 @@
   .actions a { justify-content: center; gap: 5px; padding: 13px 3px; font-size: 14px; }
   .stats { padding: 18px 0; }
 }
+
+.cover { position: relative; }
+.tech {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-evenly;
+  pointer-events: none;
+  margin: -12px 0;
+}
+.tech span {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  width: 80px;
+  height: 76px;
+  border: 1px solid #cedafa;
+  border-radius: 18px;
+  background: #ffffffac;
+  box-shadow: 0 7px 20px #284a9a0b;
+  color: #4356b6;
+  font: 600 11px/1.2 "Segoe UI", sans-serif;
+}
+.tech span:nth-child(2n) { color: #335da7; animation-delay: -3s; }
+.tech span:nth-child(3n) { color: #6245b5; animation-delay: -1.5s; }
+@media (prefers-reduced-motion: no-preference) {
+  .tech span { animation: drift 6s ease-in-out infinite alternate; }
+}
+@keyframes drift {
+  from { transform: translateY(3px) rotate(-4deg); }
+  to { transform: translateY(-6px) rotate(4deg); }
+}
+@media (min-width: 1540px) {
+  .tech { position: absolute; inset: 8% 0 22%; margin: 0; opacity: .75; }
+  .tech span { position: absolute; }
+  .tech span:nth-child(odd) { left: calc(25% - 340px); }
+  .tech span:nth-child(even) { right: calc(25% - 340px); }
+  .tech span:nth-child(3), .tech span:nth-child(4) { top: 39%; }
+  .tech span:nth-child(5), .tech span:nth-child(6) { bottom: 0; }
+}
+@media (max-width: 650px) {
+  .tech { margin: 0; justify-content: space-between; }
+  .tech span { width: 14vw; height: 54px; border-radius: 12px; font-size: clamp(9px, 2.5vw, 11px); }
+  .tech svg { width: 21px; height: 21px; }
+}
+@media (max-width: 420px) {
+  .tech span { font-size: 0; gap: 0; height: 12vw; }
+}

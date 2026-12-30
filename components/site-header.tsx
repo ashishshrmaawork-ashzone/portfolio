@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useSiteSettings } from "@/components/site-settings-provider";
 
@@ -15,13 +14,11 @@ const links = [
   ["#contacts", "Contact", "nav_contact"],
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ isHomepage }: { isHomepage: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const settings = useSiteSettings();
-  const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const isHomepage = pathname === "/";
   const quoteHref = isHomepage ? "#quoteModal" : "/#quote";
   const quoteLabel = settings.nav_quote ?? "Get a Quote";
 
@@ -68,7 +65,7 @@ export function SiteHeader() {
         </Link>
         <nav className="site-desktop-nav" aria-label="Main navigation">
           {links.map(([href, label, key]) => (
-            <Link href={href.startsWith("#") && pathname !== "/" ? `/${href}` : href} key={key}>
+            <Link href={href.startsWith("#") && !isHomepage ? `/${href}` : href} key={key}>
               {settings[key] || label}
             </Link>
           ))}
@@ -103,7 +100,7 @@ export function SiteHeader() {
             </div>
             <nav aria-label="Mobile navigation">
               {links.map(([href, label, key]) => (
-                <Link href={href.startsWith("#") && pathname !== "/" ? `/${href}` : href} key={key} onClick={() => setMenuOpen(false)}>
+                <Link href={href.startsWith("#") && !isHomepage ? `/${href}` : href} key={key} onClick={() => setMenuOpen(false)}>
                   {settings[key] || label}
                 </Link>
               ))}

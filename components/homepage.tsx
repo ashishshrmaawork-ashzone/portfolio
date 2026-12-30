@@ -1,15 +1,12 @@
 import hero from "./hero.module.css";
 import directory from "@/app/services/directory.module.css";
 import Link from "next/link";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { HomepageScripts } from "@/components/homepage-scripts";
 import { HomePortfolioSection } from "@/components/home-portfolio-section";
 
 export function Homepage() {
   return (
     <>
-      <SiteHeader />
       <main className="main-page-wrapper">
         <HeroSection />
         <ServicesSection />
@@ -19,12 +16,23 @@ export function Homepage() {
         <ContactSection />
         <HomepageDecorations />
       </main>
-      <SiteFooter className="rn-footer-area rn-section-gap section-separator" />
       <QuoteModal />
       <HomepageScripts />
     </>
   );
 }
+
+const heroTechnologies = [
+  ["PHP", <path key="php" d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" />],
+  ["Laravel", <path key="laravel" d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10L3 7m9 5 9-5m-9 5v10" />],
+  ["React", <g key="react">
+    {[0, 60, 120].map(angle => <ellipse key={angle} cx="12" cy="12" rx="11" ry="4" transform={`rotate(${angle} 12 12)`} />)}
+    <circle cx="12" cy="12" r="1" />
+  </g>],
+  ["Next.js", <path key="next" d="M3 3h18v18H3z M7 8l4 4-4 4m6 0h4" />],
+  ["SQL", <g key="sql"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" /></g>],
+  ["CodeIgniter", <path key="ci" d="M12 2c3 7-4 7-2 12 2-1 4-3 5-6 8 9 4 14-3 14-8 0-12-8 0-20Z" />],
+] as const;
 
 function HeroSection() {
   return (
@@ -38,7 +46,7 @@ function HeroSection() {
             I also handle hosting, performance and updates after launch.
           </p>
           <div className={hero.actions}>
-            <a href="#portfolio">View my work <span aria-hidden="true">&nearr;</span></a>
+            <a href="#portfolio">View my work <span aria-hidden="true">↗</span></a>
             <a href="#contacts">Start a project <span aria-hidden="true">&rarr;</span></a>
           </div>
           <Link className={hero.resume} href="/resume">
@@ -62,6 +70,14 @@ function HeroSection() {
             <div className={hero.prompt}><span>$</span> npm run build</div>
           </div>
           <div className={hero.badge}><span>&#10003;</span> Build successful</div>
+        </div>
+        <div className={hero.tech} aria-hidden="true">
+          {heroTechnologies.map(([name, icon]) => (
+            <span key={name}>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">{icon}</svg>
+              {name}
+            </span>
+          ))}
         </div>
         <dl className={hero.stats}>
           <div><dt>Years of experience</dt><dd>10+</dd></div>

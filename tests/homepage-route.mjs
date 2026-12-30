@@ -52,8 +52,11 @@ assert.doesNotMatch(homepage, /Solve the math problem|Solve this simple sum|Gene
 assert.match(homepage, /<select id="quote-service"[^>]*defaultValue=""/);
 assert.doesNotMatch(homepage, /\sselected(?:\s|>)/);
 assert.doesNotMatch(homepage, /â|ï¿½/, "homepage copy is valid UTF-8");
-assert.match(homepage, /<SiteHeader\s*\/>/);
-assert.match(homepage, /<SiteFooter\b/);
+const chrome = await readFile(new URL("../components/site-chrome.tsx", import.meta.url), "utf8");
+assert.doesNotMatch(homepage, /<Site(?:Header|Footer)\b|&nearr;/);
+assert.equal(chrome.match(/<SiteHeader\b/g)?.length, 1);
+assert.equal(chrome.match(/<SiteFooter\b/g)?.length, 1);
+assert.doesNotMatch(chrome, /return children;/);
 assert.match(homepage, /<HomepageScripts\s*\/>/);
 assert.doesNotMatch(homepage, /dangerouslySetInnerHTML|homepageMarkup|String\.raw|<style\b/i);
 const homePortfolio = await readFile(new URL("../components/home-portfolio-section.tsx", import.meta.url), "utf8");
@@ -118,6 +121,7 @@ assert.doesNotMatch(config, /rewrites\s*\(/, "homepage is no longer served by a 
 assert.match(config, /source: "\/terms-of-use", destination: "\/terms-and-conditions", permanent: true/);
 assert.match(config, /X-Robots-Tag/);
 const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+assert.equal(layout.match(/<SiteChrome>\{children\}<\/SiteChrome>/g)?.length, 1);
 assert.match(layout, /url: "\/favicon\.ico"/);
 assert.match(layout, /publisher: "Ashish Sharma"/);
 assert.doesNotMatch(layout, /canonical:/);
