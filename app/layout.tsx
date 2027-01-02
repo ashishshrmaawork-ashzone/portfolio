@@ -4,7 +4,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteChrome } from "@/components/site-chrome";
 
+import type { Metadata } from "next";
+
+
+
 const fallbackMetadata: Metadata = {
+
+   verification: {
+    google: "HLIdCtVbGf34WsE1D-LoT0ydMv24YQpwIrUP0BLOiVw",
+  },
   metadataBase: new URL(siteUrl),
 
   title: "Ashish Sharma | Full Stack Developer",
