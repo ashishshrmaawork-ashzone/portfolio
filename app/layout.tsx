@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteChrome } from "@/components/site-chrome";
 
-import type { Metadata } from "next";
+
 
 
 
